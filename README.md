@@ -70,6 +70,63 @@ print(f"Active Enterprise Licenses: {manifest['active_enterprise_licenses']}/{ma
 - License allocation evaluates deterministic capacity in memory; persistent state synchronization requires hooking into directory sync webhooks or Cloud Identity Directory API callbacks.
 - CMEK validation checks resource path format conformance (`projects/*/locations/*/keyRings/*/cryptoKeys/*`); live Cloud KMS cryptographic status validation requires configured Google Cloud ADC credentials.
 
+## Event-Driven Streaming Security Audit & Ingestion Engine
+
+High-throughput, real-time security telemetry ingestion engine designed to process continuous audit streams from GCP Cloud Logging, Cloud Pub/Sub, and distributed audit pipelines. Features sliding-window velocity anomaly detection, cryptographic batch digest sealing (SHA-256), and automated policy threshold alerting for rapid incident triage.
+
+### Usage Example
+
+```python
+from datetime import datetime, timezone
+from governor import (
+    StreamingAuditIngestionEngine,
+    StreamingSecurityEvent,
+    AuditEventType,
+    SecurityEventSeverity,
+)
+
+# 1. Initialize ingestion engine with sliding window and velocity threshold
+engine = StreamingAuditIngestionEngine(
+    window_seconds=60.0,
+    velocity_anomaly_threshold=3,
+)
+
+# 2. Ingest streaming identity and privilege events
+events = [
+    StreamingSecurityEvent(
+        event_id="evt-001",
+        event_type=AuditEventType.PRIVILEGE_ELEVATION,
+        severity=SecurityEventSeverity.HIGH,
+        principal_email="eng-lead@corp.internal",
+        source_ip="198.51.100.12",
+        action="iam.roles.setIamPolicy",
+        target_resource="projects/prod-data-lake",
+        timestamp=datetime.now(timezone.utc),
+    ),
+    StreamingSecurityEvent(
+        event_id="evt-002",
+        event_type=AuditEventType.SERVICE_ACCOUNT_KEY_CREATED,
+        severity=SecurityEventSeverity.CRITICAL,
+        principal_email="eng-lead@corp.internal",
+        source_ip="198.51.100.12",
+        action="iam.serviceAccountKeys.create",
+        target_resource="projects/prod-data-lake/serviceAccounts/data-exporter@prod-data-lake.iam.gserviceaccount.com",
+        timestamp=datetime.now(timezone.utc),
+    ),
+]
+
+report = engine.ingest_batch(events)
+print(f"Ingested: {report.events_processed}, Critical: {report.critical_count}, Digest: {report.batch_digest[:16]}...")
+if report.anomalies_detected:
+    for anomaly in report.anomalies_detected:
+        print(f"Anomaly detected: {anomaly['principal']} ({anomaly['event_count']} events in window)")
+```
+
+### Operational Limits
+
+- Event buffer sliding window operates in memory with deterministic timestamp sorting; distributed multi-broker deployment requires stream partitioning by `principal_email` or session key.
+- Batch digest computation utilizes deterministic SHA-256 serialization over sorted event keys; payload metadata values must be JSON-serializable primitives.
+
 ## Test Suite
 
 ```bash

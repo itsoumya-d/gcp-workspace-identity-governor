@@ -19,6 +19,13 @@ from .gemini_governance import (
     IntegrationAuditResult,
     GeminiEnterpriseGovernor,
 )
+from .streaming_audit import (
+    AuditEventType,
+    IngestionBatchReport,
+    SecurityEventSeverity,
+    StreamingAuditIngestionEngine,
+    StreamingSecurityEvent,
+)
 
 __all__ = [
     "ActionType",
@@ -40,4 +47,9 @@ __all__ = [
     "LicenseAuditResult",
     "IntegrationAuditResult",
     "GeminiEnterpriseGovernor",
+    "AuditEventType",
+    "IngestionBatchReport",
+    "SecurityEventSeverity",
+    "StreamingAuditIngestionEngine",
+    "StreamingSecurityEvent",
 ]
