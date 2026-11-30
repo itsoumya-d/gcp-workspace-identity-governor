@@ -10,6 +10,39 @@ Automated identity lifecycle, organizational unit (OU) governance, least-privile
 - **Kubernetes Workload Identity RBAC Validation**: Validates KSA-to-GSA workload identity mappings and remediates wildcard or `cluster-admin` bindings into namespace-scoped least-privilege RoleBindings.
 - **Gemini Enterprise Licensing & Integration Governance**: Administers Google Cloud and Workspace Gemini Enterprise license quotas, least-privilege role mappings, CMEK encryption enforcement, and third-party data integration compliance (Drive, Slack, Jira, Salesforce, SharePoint).
 - **Deterministic Drift Detection**: Continuous policy reconciliation and compliance audit manifests.
+- **Country Compliance Packs**: Jurisdiction-specific regulatory compliance rule packs (e.g., India CERT-In, DPDP Act 2023, RBI Master Direction).
+
+## Country Compliance Packs
+
+Jurisdiction-aware identity and access security rule packs enforcing local statutory mandates over cloud environments.
+
+### Supported Jurisdictions (rules as of 2026-11-30)
+
+| Jurisdiction | Pack Code | Core Authorities & Standards | Canonical Official Source |
+|---|---|---|---|
+| Global (Default) | `global` | NIST SP 800-207 Zero Trust, NIST SP 800-53, Kubernetes RBAC | [NIST SP 800-207](https://csrc.nist.gov/publications/detail/sp/800-207/final) |
+| India | `in` | CERT-In Directions 2022, DPDP Act 2023, RBI IT Governance Directions | [CERT-In](https://www.cert-in.org.in/Directions2022.jsp) · [MeitY](https://www.meity.gov.in/content/digital-personal-data-protection-act-2023) · [RBI](https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111) |
+
+> Not legal or tax advice - check the official source.
+
+### Usage Example
+
+```python
+from governor import JurisdictionGovernor, load_country_pack
+
+# Load statutory compliance pack for India
+governor = JurisdictionGovernor(country="in")
+
+# Audit system log retention against CERT-In 180-day mandate
+audit_res = governor.audit_logging_policy(retention_days=180)
+print(f"Compliant: {audit_res['compliant']}, Action: {audit_res['action']}")
+# Output: Compliant: True, Action: APPROVED
+```
+
+### Not Covered Yet
+
+- Sector-specific SEBI cybersecurity guidelines for registered stock market intermediaries (audit framework and quarterly reporting).
+- Insurance Regulatory and Development Authority of India (IRDAI) information security guidelines.
 
 ## Gemini Enterprise Licensing & Integration Governance
 

@@ -1,0 +1,32 @@
+{
+  "https://www.cert-in.org.in/Directions2022.jsp": {
+    "jurisdiction": "in",
+    "checked_on": "2026-11-30",
+    "rule_ids": ["IN-CERTIN-2022-LOGS"]
+  },
+  "https://www.meity.gov.in/content/digital-personal-data-protection-act-2023": {
+    "jurisdiction": "in",
+    "checked_on": "2026-11-30",
+    "rule_ids": ["IN-DPDPA-2023-DATA-PROTECTION"]
+  },
+  "https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111": {
+    "jurisdiction": "in",
+    "checked_on": "2026-11-30",
+    "rule_ids": ["IN-RBI-2023-PRIVILEGED-ACCESS"]
+  },
+  "https://csrc.nist.gov/publications/detail/sp/800-207/final": {
+    "jurisdiction": "global",
+    "checked_on": "2026-11-30",
+    "rule_ids": ["GLOBAL-IAM-01"]
+  },
+  "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final": {
+    "jurisdiction": "global",
+    "checked_on": "2026-11-30",
+    "rule_ids": ["GLOBAL-SEC-02"]
+  },
+  "https://kubernetes.io/docs/concepts/security/rbac-good-practices/": {
+    "jurisdiction": "global",
+    "checked_on": "2026-11-30",
+    "rule_ids": ["GLOBAL-K8S-03"]
+  }
+}
