@@ -1,0 +1,36 @@
+[
+  {
+    "id": "GLOBAL-IAM-01",
+    "domain": "least_privilege",
+    "what_it_decides": "Enforces read-only access by default in production environments for developer identities, requiring break-glass approvals for write privileges.",
+    "values": {
+      "default_role": "roles/viewer",
+      "prohibited_roles": ["roles/owner", "roles/editor", "roles/resourcemanager.admin", "roles/iam.securityAdmin"],
+      "break_glass_required": true
+    },
+    "source_url": "https://csrc.nist.gov/publications/detail/sp/800-207/final",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "GLOBAL-SEC-02",
+    "domain": "secrets_governance",
+    "what_it_decides": "Prohibits project-wide secret management roles and mandates exact resource-path role bindings for service accounts.",
+    "values": {
+      "enforce_scoped_secret_accessor": true,
+      "disallow_wildcards": true
+    },
+    "source_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "GLOBAL-K8S-03",
+    "domain": "workload_identity",
+    "what_it_decides": "Disallows cluster-admin bindings on Kubernetes service accounts mapped to Google Service Accounts.",
+    "values": {
+      "disallow_cluster_admin": true,
+      "enforce_namespace_scoped_roles": true
+    },
+    "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "checked_on": "2026-11-30"
+  }
+]
