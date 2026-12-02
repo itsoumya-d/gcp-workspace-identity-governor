@@ -1,0 +1,50 @@
+[
+  {
+    "id": "NZ-PRIVACY-2020-BREACH-72H",
+    "domain": "logging",
+    "what_it_decides": "Requires reporting notifiable privacy breaches to the Office of the Privacy Commissioner as soon as practicable (expected within 72 hours of becoming aware) and retaining logs long enough to support incident investigation.",
+    "values": {
+      "incident_reporting_window_hours": 72,
+      "min_log_retention_days": null,
+      "require_centralised_logging": true
+    },
+    "source_url": "https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "id": "NZ-PRIVACY-2020-IPP5-SECURITY",
+    "domain": "data_protection",
+    "what_it_decides": "Mandates reasonable security safeguards under Information Privacy Principle 5 to protect personal information against loss, unauthorised access, use, modification, or disclosure.",
+    "values": {
+      "require_reasonable_safeguards": true,
+      "prohibit_unrestricted_data_indexing": true,
+      "require_cmek_encryption": false
+    },
+    "source_url": "https://www.privacy.org.nz/privacy-principles/5/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "id": "NZ-NCSC-LEAST-PRIVILEGE",
+    "domain": "privileged_access",
+    "what_it_decides": "Enforces separation of administrative and everyday user accounts, recommends just-in-time privileged access, and requires periodic access reviews across user and service accounts.",
+    "values": {
+      "disallow_persistent_admin": true,
+      "require_separate_admin_account": true,
+      "prefer_jit_access": true,
+      "max_privileged_review_cycle_days": null
+    },
+    "source_url": "https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "id": "NZ-PRIVACY-2020-IPP12-OVERSEAS",
+    "domain": "cross_border_disclosure",
+    "what_it_decides": "Restricts overseas disclosure of personal information unless the recipient carries on business in NZ, has comparable privacy safeguards or enforceable clauses, or the individual gives express informed authorisation.",
+    "values": {
+      "require_comparable_safeguards_or_consent": true,
+      "allow_nz_carrying_on_business": true
+    },
+    "source_url": "https://www.privacy.org.nz/privacy-principles/12/",
+    "checked_on": "2026-12-02"
+  }
+]
