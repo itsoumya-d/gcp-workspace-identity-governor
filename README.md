@@ -16,12 +16,13 @@ Automated identity lifecycle, organizational unit (OU) governance, least-privile
 
 Jurisdiction-aware identity and access security rule packs enforcing local statutory mandates over cloud environments.
 
-### Supported Jurisdictions (rules as of 2026-11-30)
+### Supported Jurisdictions (rules as of 2026-12-02)
 
 | Jurisdiction | Pack Code | Core Authorities & Standards | Canonical Official Source |
 |---|---|---|---|
 | Global (Default) | `global` | NIST SP 800-207 Zero Trust, NIST SP 800-53, Kubernetes RBAC | [NIST SP 800-207](https://csrc.nist.gov/publications/detail/sp/800-207/final) |
 | India | `in` | CERT-In Directions 2022, DPDP Act 2023, RBI IT Governance Directions | [CERT-In](https://www.cert-in.org.in/Directions2022.jsp) · [MeitY](https://www.meity.gov.in/content/digital-personal-data-protection-act-2023) · [RBI](https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111) |
+| New Zealand | `nz` | Privacy Act 2020 (OPC IPP 5, IPP 12, 72h Breach Notification), NCSC Principle of Least Privilege | [OPC Breach 72h](https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/) · [OPC IPP 5](https://www.privacy.org.nz/privacy-principles/5/) · [OPC IPP 12](https://www.privacy.org.nz/privacy-principles/12/) · [NCSC NZ](https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/) |
 
 > Not legal or tax advice - check the official source.
 
@@ -37,12 +38,19 @@ governor = JurisdictionGovernor(country="in")
 audit_res = governor.audit_logging_policy(retention_days=180)
 print(f"Compliant: {audit_res['compliant']}, Action: {audit_res['action']}")
 # Output: Compliant: True, Action: APPROVED
+
+# Load New Zealand compliance pack (Privacy Act 2020 & NCSC Critical Controls)
+nz_governor = JurisdictionGovernor(country="nz")
+nz_breach = nz_governor.audit_logging_policy(retention_days=90, reporting_hours=72)
+print(f"NZ Breach 72h Compliant: {nz_breach['compliant']}, Action: {nz_breach['action']}")
 ```
 
 ### Not Covered Yet
 
 - Sector-specific SEBI cybersecurity guidelines for registered stock market intermediaries (audit framework and quarterly reporting).
 - Insurance Regulatory and Development Authority of India (IRDAI) information security guidelines.
+- New Zealand sector-specific statutory record retention durations (e.g. IRD tax archives or Public Records Act retention schedules) and NZISM Top Secret classification-specific log lifecycle mandates.
+- Fixed numeric privileged-access review intervals for New Zealand (NCSC Critical Controls require regular periodic reviews without prescribing a single statutory day count on its guidance page).
 
 ## Gemini Enterprise Licensing & Integration Governance
 

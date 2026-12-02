@@ -28,5 +28,25 @@
     "jurisdiction": "global",
     "checked_on": "2026-11-30",
     "rule_ids": ["GLOBAL-K8S-03"]
+  },
+  "https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/": {
+    "jurisdiction": "nz",
+    "checked_on": "2026-12-02",
+    "rule_ids": ["NZ-PRIVACY-2020-BREACH-72H"]
+  },
+  "https://www.privacy.org.nz/privacy-principles/5/": {
+    "jurisdiction": "nz",
+    "checked_on": "2026-12-02",
+    "rule_ids": ["NZ-PRIVACY-2020-IPP5-SECURITY"]
+  },
+  "https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/": {
+    "jurisdiction": "nz",
+    "checked_on": "2026-12-02",
+    "rule_ids": ["NZ-NCSC-LEAST-PRIVILEGE"]
+  },
+  "https://www.privacy.org.nz/privacy-principles/12/": {
+    "jurisdiction": "nz",
+    "checked_on": "2026-12-02",
+    "rule_ids": ["NZ-PRIVACY-2020-IPP12-OVERSEAS"]
   }
 }

@@ -26,6 +26,13 @@ class CountryPack:
     def get_rule(self, rule_id: str) -> Optional[CountryRule]:
         return self.rules_by_id.get(rule_id)
 
+    def get_rule_by_domain(self, domain: str) -> Optional[CountryRule]:
+        """Returns the first rule matching the given regulatory domain, if present."""
+        for rule in self.rules:
+            if rule.domain == domain:
+                return rule
+        return None
+
 
 def load_country_pack(
     country: str = "global", base_dir: Optional[pathlib.Path] = None
@@ -93,20 +100,37 @@ class JurisdictionGovernor:
         self.country = country.strip().lower()
         self.pack = pack or load_country_pack(self.country)
 
-    def audit_logging_policy(self, retention_days: int) -> Dict[str, Any]:
-        """Audits audit log retention against the jurisdiction's regulatory floor."""
-        cert_rule = self.pack.get_rule("IN-CERTIN-2022-LOGS")
-        if cert_rule:
-            min_days = cert_rule.values.get("min_log_retention_days", 180)
-            compliant = retention_days >= min_days
+    def audit_logging_policy(
+        self, retention_days: int, reporting_hours: Optional[int] = None
+    ) -> Dict[str, Any]:
+        """Audits log retention and breach reporting windows against the jurisdiction's rules."""
+        rule = self.pack.get_rule_by_domain("logging")
+        if rule:
+            min_days = rule.values.get("min_log_retention_days")
+            max_report_hours = rule.values.get("incident_reporting_window_hours")
+            retention_ok = retention_days >= min_days if min_days is not None else retention_days > 0
+            reporting_ok = (
+                reporting_hours <= max_report_hours
+                if (reporting_hours is not None and max_report_hours is not None)
+                else True
+            )
+            compliant = retention_ok and reporting_ok
+            if not retention_ok:
+                action = "ENFORCE_RETENTION_EXPANSION"
+            elif not reporting_ok:
+                action = "ESCALATE_BREACH_NOTIFICATION"
+            else:
+                action = "APPROVED"
             return {
                 "jurisdiction": self.country,
-                "rule_id": cert_rule.id,
+                "rule_id": rule.id,
                 "compliant": compliant,
                 "required_min_days": min_days,
+                "max_reporting_window_hours": max_report_hours,
                 "configured_days": retention_days,
-                "source_url": cert_rule.source_url,
-                "action": "APPROVED" if compliant else "ENFORCE_RETENTION_EXPANSION",
+                "configured_reporting_hours": reporting_hours,
+                "source_url": rule.source_url,
+                "action": action,
             }
         return {
             "jurisdiction": self.country,
@@ -117,25 +141,31 @@ class JurisdictionGovernor:
         }
 
     def audit_data_protection_policy(
-        self, has_cmek: bool, allows_unrestricted_indexing: bool
+        self,
+        has_cmek: bool,
+        allows_unrestricted_indexing: bool,
+        has_reasonable_safeguards: bool = True,
     ) -> Dict[str, Any]:
-        """Audits encryption and data indexing policies against statutory data protection requirements."""
-        dpdpa_rule = self.pack.get_rule("IN-DPDPA-2023-DATA-PROTECTION")
-        if dpdpa_rule:
-            requires_cmek = dpdpa_rule.values.get("require_cmek_encryption", True)
-            prohibits_unrestricted = dpdpa_rule.values.get("prohibit_unrestricted_data_indexing", True)
+        """Audits encryption, access safeguards, and data indexing policies against pack rules."""
+        rule = self.pack.get_rule_by_domain("data_protection")
+        if rule:
+            requires_cmek = rule.values.get("require_cmek_encryption", False)
+            prohibits_unrestricted = rule.values.get("prohibit_unrestricted_data_indexing", True)
+            requires_safeguards = rule.values.get("require_reasonable_safeguards", False)
 
             cmek_ok = (not requires_cmek) or has_cmek
             indexing_ok = (not prohibits_unrestricted) or (not allows_unrestricted_indexing)
-            compliant = cmek_ok and indexing_ok
+            safeguards_ok = (not requires_safeguards) or has_reasonable_safeguards
+            compliant = cmek_ok and indexing_ok and safeguards_ok
 
             return {
                 "jurisdiction": self.country,
-                "rule_id": dpdpa_rule.id,
+                "rule_id": rule.id,
                 "compliant": compliant,
                 "cmek_compliant": cmek_ok,
                 "indexing_compliant": indexing_ok,
-                "source_url": dpdpa_rule.source_url,
+                "safeguards_compliant": safeguards_ok,
+                "source_url": rule.source_url,
                 "action": "APPROVED" if compliant else "RESTRICT_UNPROTECTED_DATA_ACCESS",
             }
         return {
@@ -149,23 +179,60 @@ class JurisdictionGovernor:
         self, is_persistent_admin: bool, review_cycle_days: int
     ) -> Dict[str, Any]:
         """Audits administrative session and review cadences against regulatory requirements."""
-        rbi_rule = self.pack.get_rule("IN-RBI-2023-PRIVILEGED-ACCESS")
-        if rbi_rule:
-            disallow_persistent = rbi_rule.values.get("disallow_persistent_admin", True)
-            max_review = rbi_rule.values.get("max_privileged_review_cycle_days", 90)
+        rule = self.pack.get_rule_by_domain("privileged_access")
+        if rule:
+            disallow_persistent = rule.values.get("disallow_persistent_admin", True)
+            max_review = rule.values.get("max_privileged_review_cycle_days")
 
             admin_ok = (not disallow_persistent) or (not is_persistent_admin)
-            review_ok = review_cycle_days <= max_review
+            review_ok = (
+                review_cycle_days <= max_review
+                if max_review is not None
+                else review_cycle_days > 0
+            )
             compliant = admin_ok and review_ok
 
             return {
                 "jurisdiction": self.country,
-                "rule_id": rbi_rule.id,
+                "rule_id": rule.id,
                 "compliant": compliant,
                 "admin_session_compliant": admin_ok,
                 "review_cycle_compliant": review_ok,
-                "source_url": rbi_rule.source_url,
+                "source_url": rule.source_url,
                 "action": "APPROVED" if compliant else "REVOKE_PERSISTENT_ADMIN",
+            }
+        return {
+            "jurisdiction": self.country,
+            "rule_id": "GLOBAL-DEFAULT",
+            "compliant": True,
+            "action": "APPROVED",
+        }
+
+    def audit_cross_border_disclosure(
+        self,
+        target_subject_to_nz_act: bool = False,
+        has_comparable_safeguards: bool = False,
+        has_enforceable_clauses: bool = False,
+        has_express_authorisation: bool = False,
+    ) -> Dict[str, Any]:
+        """Audits cross-border personal data disclosure gateways (e.g. NZ Privacy Act IPP 12)."""
+        rule = self.pack.get_rule_by_domain("cross_border_disclosure")
+        if rule:
+            requires_gate = rule.values.get("require_comparable_safeguards_or_consent", True)
+            allow_nz_business = rule.values.get("allow_nz_carrying_on_business", True)
+            gateway_ok = (
+                (allow_nz_business and target_subject_to_nz_act)
+                or has_comparable_safeguards
+                or has_enforceable_clauses
+                or has_express_authorisation
+            )
+            compliant = (not requires_gate) or gateway_ok
+            return {
+                "jurisdiction": self.country,
+                "rule_id": rule.id,
+                "compliant": compliant,
+                "source_url": rule.source_url,
+                "action": "APPROVED" if compliant else "BLOCK_OVERSEAS_DISCLOSURE",
             }
         return {
             "jurisdiction": self.country,

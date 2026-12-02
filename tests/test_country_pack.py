@@ -21,7 +21,7 @@ def test_unknown_country_raises_clear_error():
     with pytest.raises(ValueError) as excinfo:
         load_country_pack("xyz_invalid")
     assert "Unsupported country pack 'xyz_invalid'" in str(excinfo.value)
-    assert "Available packs: global, in" in str(excinfo.value)
+    assert "Available packs: global, in, nz" in str(excinfo.value)
 
 
 def test_invalid_country_input():
@@ -98,6 +98,97 @@ def test_india_rbi_privileged_access_rule():
     assert viol["action"] == "REVOKE_PERSISTENT_ADMIN"
 
 
+def test_nz_pack_loads_official_rules():
+    pack = load_country_pack("nz")
+    assert pack.country == "nz"
+    assert len(pack.rules) == 4
+
+    rule_ids = {r.id for r in pack.rules}
+    assert "NZ-PRIVACY-2020-BREACH-72H" in rule_ids
+    assert "NZ-PRIVACY-2020-IPP5-SECURITY" in rule_ids
+    assert "NZ-NCSC-LEAST-PRIVILEGE" in rule_ids
+    assert "NZ-PRIVACY-2020-IPP12-OVERSEAS" in rule_ids
+
+
+def test_nz_breach_reporting_and_logging_rule():
+    # Official Source: https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/
+    src = "https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/"
+    gov = JurisdictionGovernor(country="nz")
+    assert gov.pack.get_rule("NZ-PRIVACY-2020-BREACH-72H").source_url == src
+
+    # Compliant: reported within OPC 72-hour window with active retention policy
+    comp = gov.audit_logging_policy(retention_days=90, reporting_hours=72)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["max_reporting_window_hours"] == 72
+    assert comp["source_url"] == src
+
+    # Non-compliant: breach reporting delayed past 72 hours
+    viol = gov.audit_logging_policy(retention_days=90, reporting_hours=96)
+    assert viol["compliant"] is False
+    assert viol["action"] == "ESCALATE_BREACH_NOTIFICATION"
+
+
+def test_nz_privacy_ipp5_security_rule():
+    # Official Source: https://www.privacy.org.nz/privacy-principles/5/
+    src = "https://www.privacy.org.nz/privacy-principles/5/"
+    gov = JurisdictionGovernor(country="nz")
+    assert gov.pack.get_rule("NZ-PRIVACY-2020-IPP5-SECURITY").source_url == src
+
+    # Compliant: reasonable safeguards in place and unrestricted indexing blocked (CMEK not mandatory in IPP 5)
+    comp = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=False, has_reasonable_safeguards=True
+    )
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    # Non-compliant: unrestricted indexing exposes personal information to unauthorised access
+    viol = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=True, has_reasonable_safeguards=True
+    )
+    assert viol["compliant"] is False
+    assert viol["indexing_compliant"] is False
+    assert viol["action"] == "RESTRICT_UNPROTECTED_DATA_ACCESS"
+
+
+def test_nz_ncsc_least_privilege_rule():
+    # Official Source: https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/
+    src = "https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/"
+    gov = JurisdictionGovernor(country="nz")
+    assert gov.pack.get_rule("NZ-NCSC-LEAST-PRIVILEGE").source_url == src
+
+    # Compliant: dedicated admin account separated from everyday user account + periodic review
+    comp = gov.audit_privileged_access_policy(is_persistent_admin=False, review_cycle_days=90)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    # Non-compliant: persistent administrative access without separation / JIT bounds
+    viol = gov.audit_privileged_access_policy(is_persistent_admin=True, review_cycle_days=90)
+    assert viol["compliant"] is False
+    assert viol["admin_session_compliant"] is False
+    assert viol["action"] == "REVOKE_PERSISTENT_ADMIN"
+
+
+def test_nz_privacy_ipp12_cross_border_rule():
+    # Official Source: https://www.privacy.org.nz/privacy-principles/12/
+    src = "https://www.privacy.org.nz/privacy-principles/12/"
+    gov = JurisdictionGovernor(country="nz")
+    assert gov.pack.get_rule("NZ-PRIVACY-2020-IPP12-OVERSEAS").source_url == src
+
+    # Compliant: receiving entity bound by comparable safeguards
+    comp = gov.audit_cross_border_disclosure(has_comparable_safeguards=True)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    # Non-compliant: no NZ Privacy Act coverage, safeguards, clauses, or express authorisation
+    viol = gov.audit_cross_border_disclosure()
+    assert viol["compliant"] is False
+    assert viol["action"] == "BLOCK_OVERSEAS_DISCLOSURE"
+
+
 def test_sources_lock_matches_pack_rules():
     repo_root = pathlib.Path(__file__).resolve().parent.parent
     lock_file = repo_root / "sources.lock.json"
@@ -106,7 +197,7 @@ def test_sources_lock_matches_pack_rules():
     with lock_file.open("r", encoding="utf-8") as f:
         lock_data = json.load(f)
 
-    for country in ("global", "in"):
+    for country in ("global", "in", "nz"):
         pack = load_country_pack(country, base_dir=repo_root)
         for rule in pack.rules:
             assert rule.source_url in lock_data, f"URL {rule.source_url} missing from sources.lock.json"
