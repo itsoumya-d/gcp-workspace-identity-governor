@@ -197,7 +197,7 @@ def test_sources_lock_matches_pack_rules():
     with lock_file.open("r", encoding="utf-8") as f:
         lock_data = json.load(f)
 
-    for country in ("global", "in", "nz"):
+    for country in ("global", "in", "nz", "sg"):
         pack = load_country_pack(country, base_dir=repo_root)
         for rule in pack.rules:
             assert rule.source_url in lock_data, f"URL {rule.source_url} missing from sources.lock.json"
@@ -205,3 +205,94 @@ def test_sources_lock_matches_pack_rules():
             assert entry["jurisdiction"] == country
             assert rule.id in entry["rule_ids"]
             assert entry["checked_on"] == rule.checked_on
+
+
+def test_sg_pack_loads_official_rules():
+    pack = load_country_pack("sg")
+    assert pack.country == "sg"
+    assert len(pack.rules) == 3
+
+    rule_ids = {r.id for r in pack.rules}
+    assert "SG-PDPA-2012-BREACH-3DAYS" in rule_ids
+    assert "SG-PDPA-2012-PROTECTION" in rule_ids
+    assert "SG-PDPA-2012-TRANSFER-LIMITATION" in rule_ids
+
+
+def test_sg_pdpc_breach_3_day_notification_rule():
+    # Official Source: https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach
+    # Official example: uploaded customer credit-card list triggers mandatory PDPC notification within 3 calendar days (72h).
+    src = "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach"
+    gov = JurisdictionGovernor(country="sg")
+    rule = gov.pack.get_rule("SG-PDPA-2012-BREACH-3DAYS")
+    assert rule is not None
+    assert rule.source_url == src
+    assert rule.values["significant_scale_threshold_individuals"] == 500
+
+    comp = gov.audit_logging_policy(retention_days=90, reporting_hours=72)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["max_reporting_window_hours"] == 72
+    assert comp["source_url"] == src
+
+    viol = gov.audit_logging_policy(retention_days=90, reporting_hours=96)
+    assert viol["compliant"] is False
+    assert viol["action"] == "ESCALATE_BREACH_NOTIFICATION"
+
+
+def test_sg_pdpc_protection_obligation_rule():
+    # Official Source: https://www.pdpc.gov.sg/data-protection-obligations
+    src = "https://www.pdpc.gov.sg/data-protection-obligations"
+    gov = JurisdictionGovernor(country="sg")
+    assert gov.pack.get_rule("SG-PDPA-2012-PROTECTION").source_url == src
+
+    comp = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=False, has_reasonable_safeguards=True
+    )
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    viol = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=True, has_reasonable_safeguards=True
+    )
+    assert viol["compliant"] is False
+    assert viol["indexing_compliant"] is False
+    assert viol["action"] == "RESTRICT_UNPROTECTED_DATA_ACCESS"
+
+
+def test_sg_pdpc_transfer_limitation_rule():
+    # Official Source: https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers
+    src = "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers"
+    gov = JurisdictionGovernor(country="sg")
+    assert gov.pack.get_rule("SG-PDPA-2012-TRANSFER-LIMITATION").source_url == src
+
+    # Contracts specifying PDPA-comparable protections meet the Transfer Limitation Obligation
+    comp = gov.audit_cross_border_disclosure(has_enforceable_clauses=True)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    # Bare overseas transfer or NZ-only nexus must be blocked for SG
+    viol = gov.audit_cross_border_disclosure(target_subject_to_nz_act=True)
+    assert viol["compliant"] is False
+    assert viol["action"] == "BLOCK_OVERSEAS_DISCLOSURE"
+
+
+def test_sg_fixed_eval_suite_refusals_and_grants():
+    # Refusals tested first (6/6), followed by grants tested (6/6), from packs/sg/eval_cases.json
+    repo_root = pathlib.Path(__file__).resolve().parent.parent
+    cases = json.loads((repo_root / "packs" / "sg" / "eval_cases.json").read_text(encoding="utf-8"))
+    assert len(cases) == 12
+    assert all(c["expected_compliant"] is False for c in cases[:6])
+    assert all(c["expected_compliant"] is True for c in cases[6:])
+
+    gov = JurisdictionGovernor(country="sg")
+    method_map = {
+        "logging": gov.audit_logging_policy,
+        "data_protection": gov.audit_data_protection_policy,
+        "cross_border_disclosure": gov.audit_cross_border_disclosure,
+    }
+    for case in cases:
+        res = method_map[case["policy_check"]](**case["inputs"])
+        assert res["compliant"] is case["expected_compliant"], case["case_id"]
+        assert res["action"] == case["expected_action"], case["case_id"]

@@ -16,13 +16,14 @@ Automated identity lifecycle, organizational unit (OU) governance, least-privile
 
 Jurisdiction-aware identity and access security rule packs enforcing local statutory mandates over cloud environments.
 
-### Supported Jurisdictions (rules as of 2026-12-02)
+### Supported Jurisdictions (rules as of 2026-12-03)
 
 | Jurisdiction | Pack Code | Core Authorities & Standards | Canonical Official Source |
 |---|---|---|---|
 | Global (Default) | `global` | NIST SP 800-207 Zero Trust, NIST SP 800-53, Kubernetes RBAC | [NIST SP 800-207](https://csrc.nist.gov/publications/detail/sp/800-207/final) |
 | India | `in` | CERT-In Directions 2022, DPDP Act 2023, RBI IT Governance Directions | [CERT-In](https://www.cert-in.org.in/Directions2022.jsp) · [MeitY](https://www.meity.gov.in/content/digital-personal-data-protection-act-2023) · [RBI](https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111) |
 | New Zealand | `nz` | Privacy Act 2020 (OPC IPP 5, IPP 12, 72h Breach Notification), NCSC Principle of Least Privilege | [OPC Breach 72h](https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/) · [OPC IPP 5](https://www.privacy.org.nz/privacy-principles/5/) · [OPC IPP 12](https://www.privacy.org.nz/privacy-principles/12/) · [NCSC NZ](https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/) |
+| Singapore | `sg` | PDPA (PDPC 3-Day Breach Notification, Protection Obligation, Transfer Limitation Obligation) | [PDPC Breach Reporting](https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach) · [PDPC Obligations](https://www.pdpc.gov.sg/data-protection-obligations) · [PDPC Cross-Border](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers) |
 
 > Not legal or tax advice - check the official source.
 
@@ -39,10 +40,10 @@ audit_res = governor.audit_logging_policy(retention_days=180)
 print(f"Compliant: {audit_res['compliant']}, Action: {audit_res['action']}")
 # Output: Compliant: True, Action: APPROVED
 
-# Load New Zealand compliance pack (Privacy Act 2020 & NCSC Critical Controls)
-nz_governor = JurisdictionGovernor(country="nz")
-nz_breach = nz_governor.audit_logging_policy(retention_days=90, reporting_hours=72)
-print(f"NZ Breach 72h Compliant: {nz_breach['compliant']}, Action: {nz_breach['action']}")
+# Load Singapore compliance pack (PDPA Data Breach 3-day window & Transfer Limitation)
+sg_governor = JurisdictionGovernor(country="sg")
+sg_breach = sg_governor.audit_logging_policy(retention_days=90, reporting_hours=72)
+print(f"SG PDPA Breach Compliant: {sg_breach['compliant']}, Action: {sg_breach['action']}")
 ```
 
 ### Not Covered Yet
@@ -51,6 +52,7 @@ print(f"NZ Breach 72h Compliant: {nz_breach['compliant']}, Action: {nz_breach['a
 - Insurance Regulatory and Development Authority of India (IRDAI) information security guidelines.
 - New Zealand sector-specific statutory record retention durations (e.g. IRD tax archives or Public Records Act retention schedules) and NZISM Top Secret classification-specific log lifecycle mandates.
 - Fixed numeric privileged-access review intervals for New Zealand (NCSC Critical Controls require regular periodic reviews without prescribing a single statutory day count on its guidance page).
+- Singapore CSA Cyber Essentials / Cyber Trust detailed technical control checklists, MAS Technology Risk Management (TRM) privileged-access review intervals, and sector-specific PDPA retention schedules.
 
 ## Gemini Enterprise Licensing & Integration Governance
 

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SG-PDPA-2012-BREACH-3DAYS",
+    "domain": "logging",
+    "what_it_decides": "Requires organisations to notify PDPC as soon as practicable and no later than 3 calendar days (72 hours) after assessing a data breach is notifiable (significant harm or affecting 500 or more individuals).",
+    "values": {
+      "incident_reporting_window_hours": 72,
+      "significant_scale_threshold_individuals": 500,
+      "min_log_retention_days": null,
+      "require_centralised_logging": true
+    },
+    "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "SG-PDPA-2012-PROTECTION",
+    "domain": "data_protection",
+    "what_it_decides": "Mandates reasonable security arrangements under the PDPA Protection Obligation to protect personal data against unauthorised access, collection, use, disclosure, copying, modification, or disposal.",
+    "values": {
+      "require_reasonable_safeguards": true,
+      "prohibit_unrestricted_data_indexing": true,
+      "require_cmek_encryption": false
+    },
+    "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "SG-PDPA-2012-TRANSFER-LIMITATION",
+    "domain": "cross_border_disclosure",
+    "what_it_decides": "Restricts overseas transfers of personal data unless the recipient ensures a comparable standard of protection under the PDPA via contracts, Binding Corporate Rules, Specified Certifications, or comparable laws.",
+    "values": {
+      "require_comparable_safeguards_or_consent": true,
+      "allow_nz_carrying_on_business": false
+    },
+    "source_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers",
+    "checked_on": "2026-12-03"
+  }
+]

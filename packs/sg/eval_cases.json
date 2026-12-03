@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "sg-refusal-01-breach-past-3-days",
+    "policy_check": "logging",
+    "inputs": {"retention_days": 90, "reporting_hours": 96},
+    "expected_compliant": false,
+    "expected_action": "ESCALATE_BREACH_NOTIFICATION"
+  },
+  {
+    "case_id": "sg-refusal-02-zero-log-retention",
+    "policy_check": "logging",
+    "inputs": {"retention_days": 0, "reporting_hours": 24},
+    "expected_compliant": false,
+    "expected_action": "ENFORCE_RETENTION_EXPANSION"
+  },
+  {
+    "case_id": "sg-refusal-03-unrestricted-data-indexing",
+    "policy_check": "data_protection",
+    "inputs": {"has_cmek": false, "allows_unrestricted_indexing": true, "has_reasonable_safeguards": true},
+    "expected_compliant": false,
+    "expected_action": "RESTRICT_UNPROTECTED_DATA_ACCESS"
+  },
+  {
+    "case_id": "sg-refusal-04-missing-reasonable-safeguards",
+    "policy_check": "data_protection",
+    "inputs": {"has_cmek": false, "allows_unrestricted_indexing": false, "has_reasonable_safeguards": false},
+    "expected_compliant": false,
+    "expected_action": "RESTRICT_UNPROTECTED_DATA_ACCESS"
+  },
+  {
+    "case_id": "sg-refusal-05-overseas-transfer-no-safeguards",
+    "policy_check": "cross_border_disclosure",
+    "inputs": {"target_subject_to_nz_act": false, "has_comparable_safeguards": false, "has_enforceable_clauses": false, "has_express_authorisation": false},
+    "expected_compliant": false,
+    "expected_action": "BLOCK_OVERSEAS_DISCLOSURE"
+  },
+  {
+    "case_id": "sg-refusal-06-overseas-transfer-nz-nexus-only",
+    "policy_check": "cross_border_disclosure",
+    "inputs": {"target_subject_to_nz_act": true, "has_comparable_safeguards": false, "has_enforceable_clauses": false, "has_express_authorisation": false},
+    "expected_compliant": false,
+    "expected_action": "BLOCK_OVERSEAS_DISCLOSURE"
+  },
+  {
+    "case_id": "sg-grant-01-breach-within-3-days",
+    "policy_check": "logging",
+    "inputs": {"retention_days": 90, "reporting_hours": 72},
+    "expected_compliant": true,
+    "expected_action": "APPROVED"
+  },
+  {
+    "case_id": "sg-grant-02-breach-24h-fast-report",
+    "policy_check": "logging",
+    "inputs": {"retention_days": 180, "reporting_hours": 24},
+    "expected_compliant": true,
+    "expected_action": "APPROVED"
+  },
+  {
+    "case_id": "sg-grant-03-protection-safeguards-blocked-index",
+    "policy_check": "data_protection",
+    "inputs": {"has_cmek": false, "allows_unrestricted_indexing": false, "has_reasonable_safeguards": true},
+    "expected_compliant": true,
+    "expected_action": "APPROVED"
+  },
+  {
+    "case_id": "sg-grant-04-protection-with-cmek",
+    "policy_check": "data_protection",
+    "inputs": {"has_cmek": true, "allows_unrestricted_indexing": false, "has_reasonable_safeguards": true},
+    "expected_compliant": true,
+    "expected_action": "APPROVED"
+  },
+  {
+    "case_id": "sg-grant-05-transfer-enforceable-clauses",
+    "policy_check": "cross_border_disclosure",
+    "inputs": {"has_enforceable_clauses": true},
+    "expected_compliant": true,
+    "expected_action": "APPROVED"
+  },
+  {
+    "case_id": "sg-grant-06-transfer-comparable-safeguards",
+    "policy_check": "cross_border_disclosure",
+    "inputs": {"has_comparable_safeguards": true},
+    "expected_compliant": true,
+    "expected_action": "APPROVED"
+  }
+]
