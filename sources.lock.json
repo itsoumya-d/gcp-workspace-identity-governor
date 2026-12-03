@@ -48,5 +48,20 @@
     "jurisdiction": "nz",
     "checked_on": "2026-12-02",
     "rule_ids": ["NZ-PRIVACY-2020-IPP12-OVERSEAS"]
+  },
+  "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach": {
+    "jurisdiction": "sg",
+    "checked_on": "2026-12-03",
+    "rule_ids": ["SG-PDPA-2012-BREACH-3DAYS"]
+  },
+  "https://www.pdpc.gov.sg/data-protection-obligations": {
+    "jurisdiction": "sg",
+    "checked_on": "2026-12-03",
+    "rule_ids": ["SG-PDPA-2012-PROTECTION"]
+  },
+  "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers": {
+    "jurisdiction": "sg",
+    "checked_on": "2026-12-03",
+    "rule_ids": ["SG-PDPA-2012-TRANSFER-LIMITATION"]
   }
 }
