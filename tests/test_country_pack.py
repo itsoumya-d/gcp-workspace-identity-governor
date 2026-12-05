@@ -21,7 +21,9 @@ def test_unknown_country_raises_clear_error():
     with pytest.raises(ValueError) as excinfo:
         load_country_pack("xyz_invalid")
     assert "Unsupported country pack 'xyz_invalid'" in str(excinfo.value)
-    assert "Available packs: global, in, nz" in str(excinfo.value)
+    assert "Available packs:" in str(excinfo.value)
+    for code in ("global", "in", "nl", "nz", "sg"):
+        assert code in str(excinfo.value)
 
 
 def test_invalid_country_input():
@@ -197,7 +199,7 @@ def test_sources_lock_matches_pack_rules():
     with lock_file.open("r", encoding="utf-8") as f:
         lock_data = json.load(f)
 
-    for country in ("global", "in", "nz", "sg"):
+    for country in ("global", "in", "nl", "nz", "sg"):
         pack = load_country_pack(country, base_dir=repo_root)
         for rule in pack.rules:
             assert rule.source_url in lock_data, f"URL {rule.source_url} missing from sources.lock.json"
@@ -287,6 +289,94 @@ def test_sg_fixed_eval_suite_refusals_and_grants():
     assert all(c["expected_compliant"] is True for c in cases[6:])
 
     gov = JurisdictionGovernor(country="sg")
+    method_map = {
+        "logging": gov.audit_logging_policy,
+        "data_protection": gov.audit_data_protection_policy,
+        "cross_border_disclosure": gov.audit_cross_border_disclosure,
+    }
+    for case in cases:
+        res = method_map[case["policy_check"]](**case["inputs"])
+        assert res["compliant"] is case["expected_compliant"], case["case_id"]
+        assert res["action"] == case["expected_action"], case["case_id"]
+
+
+def test_nl_pack_loads_official_rules():
+    pack = load_country_pack("nl")
+    assert pack.country == "nl"
+    assert len(pack.rules) == 3
+
+    rule_ids = {r.id for r in pack.rules}
+    assert "NL-AP-GDPR-BREACH-72H" in rule_ids
+    assert "NL-AP-GDPR-ART32-SECURITY" in rule_ids
+    assert "NL-AP-GDPR-EEA-TRANSFER" in rule_ids
+
+
+def test_nl_ap_breach_72_hour_notification_rule():
+    # Official Source: https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach
+    src = "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach"
+    gov = JurisdictionGovernor(country="nl")
+    rule = gov.pack.get_rule("NL-AP-GDPR-BREACH-72H")
+    assert rule is not None
+    assert rule.source_url == src
+    assert rule.values["incident_reporting_window_hours"] == 72
+
+    comp = gov.audit_logging_policy(retention_days=90, reporting_hours=72)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["max_reporting_window_hours"] == 72
+    assert comp["source_url"] == src
+
+    viol = gov.audit_logging_policy(retention_days=90, reporting_hours=96)
+    assert viol["compliant"] is False
+    assert viol["action"] == "ESCALATE_BREACH_NOTIFICATION"
+
+
+def test_nl_ap_art32_security_measures_rule():
+    # Official Source: https://www.autoriteitpersoonsgegevens.nl/en/themes/security/security-of-personal-data/security-measures
+    src = "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/security-of-personal-data/security-measures"
+    gov = JurisdictionGovernor(country="nl")
+    assert gov.pack.get_rule("NL-AP-GDPR-ART32-SECURITY").source_url == src
+
+    comp = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=False, has_reasonable_safeguards=True
+    )
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    viol = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=True, has_reasonable_safeguards=True
+    )
+    assert viol["compliant"] is False
+    assert viol["indexing_compliant"] is False
+    assert viol["action"] == "RESTRICT_UNPROTECTED_DATA_ACCESS"
+
+
+def test_nl_ap_eea_transfer_rule():
+    # Official Source: https://www.autoriteitpersoonsgegevens.nl/en/themes/international/transfer-within-and-outside-the-eea
+    src = "https://www.autoriteitpersoonsgegevens.nl/en/themes/international/transfer-within-and-outside-the-eea"
+    gov = JurisdictionGovernor(country="nl")
+    assert gov.pack.get_rule("NL-AP-GDPR-EEA-TRANSFER").source_url == src
+
+    comp = gov.audit_cross_border_disclosure(has_enforceable_clauses=True)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+    viol = gov.audit_cross_border_disclosure(target_subject_to_nz_act=True)
+    assert viol["compliant"] is False
+    assert viol["action"] == "BLOCK_OVERSEAS_DISCLOSURE"
+
+
+def test_nl_fixed_eval_suite_refusals_and_grants():
+    # Refusals tested first (6/6), followed by grants tested (6/6), from packs/nl/eval_cases.json
+    repo_root = pathlib.Path(__file__).resolve().parent.parent
+    cases = json.loads((repo_root / "packs" / "nl" / "eval_cases.json").read_text(encoding="utf-8"))
+    assert len(cases) == 12
+    assert all(c["expected_compliant"] is False for c in cases[:6])
+    assert all(c["expected_compliant"] is True for c in cases[6:])
+
+    gov = JurisdictionGovernor(country="nl")
     method_map = {
         "logging": gov.audit_logging_policy,
         "data_protection": gov.audit_data_protection_policy,
