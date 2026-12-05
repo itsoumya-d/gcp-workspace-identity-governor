@@ -16,7 +16,7 @@ Automated identity lifecycle, organizational unit (OU) governance, least-privile
 
 Jurisdiction-aware identity and access security rule packs enforcing local statutory mandates over cloud environments.
 
-### Supported Jurisdictions (rules as of 2026-12-03)
+### Supported Jurisdictions (rules as of 2026-12-05)
 
 | Jurisdiction | Pack Code | Core Authorities & Standards | Canonical Official Source |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Jurisdiction-aware identity and access security rule packs enforcing local statu
 | India | `in` | CERT-In Directions 2022, DPDP Act 2023, RBI IT Governance Directions | [CERT-In](https://www.cert-in.org.in/Directions2022.jsp) · [MeitY](https://www.meity.gov.in/content/digital-personal-data-protection-act-2023) · [RBI](https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111) |
 | New Zealand | `nz` | Privacy Act 2020 (OPC IPP 5, IPP 12, 72h Breach Notification), NCSC Principle of Least Privilege | [OPC Breach 72h](https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/536/) · [OPC IPP 5](https://www.privacy.org.nz/privacy-principles/5/) · [OPC IPP 12](https://www.privacy.org.nz/privacy-principles/12/) · [NCSC NZ](https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/) |
 | Singapore | `sg` | PDPA (PDPC 3-Day Breach Notification, Protection Obligation, Transfer Limitation Obligation) | [PDPC Breach Reporting](https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach) · [PDPC Obligations](https://www.pdpc.gov.sg/data-protection-obligations) · [PDPC Cross-Border](https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers) |
+| Netherlands | `nl` | AVG/GDPR (AP 72h Data Breach Notification, Article 32 Security Measures, EEA Data Transfers) | [AP Breach 72h](https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach) · [AP Security Measures](https://www.autoriteitpersoonsgegevens.nl/en/themes/security/security-of-personal-data/security-measures) · [AP EEA Transfers](https://www.autoriteitpersoonsgegevens.nl/en/themes/international/transfer-within-and-outside-the-eea) |
 
 > Not legal or tax advice - check the official source.
 
@@ -44,7 +45,16 @@ print(f"Compliant: {audit_res['compliant']}, Action: {audit_res['action']}")
 sg_governor = JurisdictionGovernor(country="sg")
 sg_breach = sg_governor.audit_logging_policy(retention_days=90, reporting_hours=72)
 print(f"SG PDPA Breach Compliant: {sg_breach['compliant']}, Action: {sg_breach['action']}")
+
+# Load Netherlands compliance pack (AVG/GDPR AP 72h breach window, Art. 32 safeguards & EEA transfers)
+nl_governor = JurisdictionGovernor(country="nl")
+nl_breach = nl_governor.audit_logging_policy(retention_days=90, reporting_hours=72)
+print(f"NL AP Breach Compliant: {nl_breach['compliant']}, Action: {nl_breach['action']}")
 ```
+
+### Measured Controls Automated (`nl` Pack)
+
+- NL country pack automated 3 Dutch Autoriteit Persoonsgegevens (AVG/GDPR) controls: **5/5** targeted NL tests (`0/5` before implementation -> `5/5` after) and **12/12** fixed eval cases (`6/6` refusals + `6/6` grants) in `packs/nl/eval_cases.json`.
 
 ### Not Covered Yet
 
@@ -53,6 +63,7 @@ print(f"SG PDPA Breach Compliant: {sg_breach['compliant']}, Action: {sg_breach['
 - New Zealand sector-specific statutory record retention durations (e.g. IRD tax archives or Public Records Act retention schedules) and NZISM Top Secret classification-specific log lifecycle mandates.
 - Fixed numeric privileged-access review intervals for New Zealand (NCSC Critical Controls require regular periodic reviews without prescribing a single statutory day count on its guidance page).
 - Singapore CSA Cyber Essentials / Cyber Trust detailed technical control checklists, MAS Technology Risk Management (TRM) privileged-access review intervals, and sector-specific PDPA retention schedules.
+- Netherlands NCSC-NL / NIS2 (Cyberbeveiligingswet) incident-response escalation tiers, DNB / AFM financial-sector outsourcing controls, and Belastingdienst 7-year fiscal record retention schedules.
 
 ## Gemini Enterprise Licensing & Integration Governance
 

@@ -63,5 +63,20 @@
     "jurisdiction": "sg",
     "checked_on": "2026-12-03",
     "rule_ids": ["SG-PDPA-2012-TRANSFER-LIMITATION"]
+  },
+  "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach": {
+    "jurisdiction": "nl",
+    "checked_on": "2026-12-05",
+    "rule_ids": ["NL-AP-GDPR-BREACH-72H"]
+  },
+  "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/security-of-personal-data/security-measures": {
+    "jurisdiction": "nl",
+    "checked_on": "2026-12-05",
+    "rule_ids": ["NL-AP-GDPR-ART32-SECURITY"]
+  },
+  "https://www.autoriteitpersoonsgegevens.nl/en/themes/international/transfer-within-and-outside-the-eea": {
+    "jurisdiction": "nl",
+    "checked_on": "2026-12-05",
+    "rule_ids": ["NL-AP-GDPR-EEA-TRANSFER"]
   }
 }
