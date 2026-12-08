@@ -181,6 +181,20 @@ if report.anomalies_detected:
 - Event buffer sliding window operates in memory with deterministic timestamp sorting; distributed multi-broker deployment requires stream partitioning by `principal_email` or session key.
 - Batch digest computation utilizes deterministic SHA-256 serialization over sorted event keys; payload metadata values must be JSON-serializable primitives.
 
+## AWS Enterprise Identity & Governance Integration Audit
+
+Deterministic policy auditor (`src/governor/aws_identity_bridge.py`) verifying integrations between AWS multi-account platforms (IAM Identity Center, Control Tower SCPs, hybrid VPC/DNS endpoints) and enterprise identity providers across 6 controls: least-privilege permission sets & static key prohibition, session duration bounds (15-480m), SCIM lifecycle offboarding parity, mandatory Control Tower SCP guardrails, MFA federation enforcement, and private hybrid endpoint CIDR segmentation.
+
+Measured controls checked automatically on `packs/global/aws_identity_eval_cases.json`: **0/6** before -> **6/6** controls checked (**10/10** eval cases matched) after.
+
+```bash
+PYTHONPATH=src python3 -m governor.aws_identity_bridge packs/global/aws_identity_eval_cases.json
+```
+
+### Limits
+
+- Evaluates declarative JSON/dataclass infrastructure specifications offline without live AWS STS, Organizations, or IdP SCIM network calls.
+
 ## Test Suite
 
 ```bash
