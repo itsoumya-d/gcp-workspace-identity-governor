@@ -32,6 +32,15 @@ from .country_pack import (
     load_country_pack,
     JurisdictionGovernor,
 )
+from .aws_identity_bridge import (
+    PermissionSetSpec,
+    HybridEndpointSpec,
+    EnterpriseFederationBridgeSpec,
+    ControlCheckResult,
+    FederationBridgeAuditReport,
+    audit_aws_identity_bridge,
+    evaluate_bridge_cases_file,
+)
 
 __all__ = [
     "ActionType",
@@ -62,4 +71,11 @@ __all__ = [
     "CountryPack",
     "load_country_pack",
     "JurisdictionGovernor",
+    "PermissionSetSpec",
+    "HybridEndpointSpec",
+    "EnterpriseFederationBridgeSpec",
+    "ControlCheckResult",
+    "FederationBridgeAuditReport",
+    "audit_aws_identity_bridge",
+    "evaluate_bridge_cases_file",
 ]
