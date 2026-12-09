@@ -41,6 +41,16 @@ from .aws_identity_bridge import (
     audit_aws_identity_bridge,
     evaluate_bridge_cases_file,
 )
+from .platform_architecture_gate import (
+    PlatformGateError,
+    CloudPlatformSpec,
+    LedgerPosting,
+    GateAuditResult,
+    IdempotentReconciliationLedger,
+    validate_platform_spec,
+    audit_platform_architecture,
+    run_architecture_and_ledger_benchmark,
+)
 
 __all__ = [
     "ActionType",
@@ -78,4 +88,12 @@ __all__ = [
     "FederationBridgeAuditReport",
     "audit_aws_identity_bridge",
     "evaluate_bridge_cases_file",
+    "PlatformGateError",
+    "CloudPlatformSpec",
+    "LedgerPosting",
+    "GateAuditResult",
+    "IdempotentReconciliationLedger",
+    "validate_platform_spec",
+    "audit_platform_architecture",
+    "run_architecture_and_ledger_benchmark",
 ]

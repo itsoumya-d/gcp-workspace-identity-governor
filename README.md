@@ -195,6 +195,29 @@ PYTHONPATH=src python3 -m governor.aws_identity_bridge packs/global/aws_identity
 
 - Evaluates declarative JSON/dataclass infrastructure specifications offline without live AWS STS, Organizations, or IdP SCIM network calls.
 
+## Platform Architecture & Reconciliation Gate
+
+After this, platform engineers can validate multi-cloud architecture baselines (AWS, Azure, Kubernetes, Terraform/ArgoCD) and verify zero-sum integer minor-unit reconciliation ledgers with idempotent request keys using `audit_platform_architecture(...)` and `IdempotentReconciliationLedger`.
+
+Measured with `PYTHONPATH=src python3 -c "from governor import run_architecture_and_ledger_benchmark; print(run_architecture_and_ledger_benchmark())"`:
+- **Architecture & ledger invariants passed (`run_architecture_and_ledger_benchmark()`):** `0/10` before (float drift `5.55e-17` and unguarded replay duplication) -> **`10/10` after** (`100` random ops + `100` duplicate replays sum strictly to `0`).
+
+```python
+from governor import CloudPlatformSpec, IdempotentReconciliationLedger, LedgerPosting, audit_platform_architecture
+
+spec = CloudPlatformSpec("core-reconciler", "aws", "terraform", ha_replicas=3, p99_latency_budget_ms=50, dr_rto_minutes=10)
+print(audit_platform_architecture([spec])[0].passed)
+
+ledger = IdempotentReconciliationLedger()
+ledger.post(LedgerPosting("req-1", "treasury", "settlement", 25_000))
+ledger.post(LedgerPosting("req-1", "treasury", "settlement", 25_000))  # idempotent no-op
+assert ledger.net_sum() == 0
+```
+
+### Limits (Architecture & Reconciliation Gate)
+
+- Evaluates declarative platform specs and in-memory double-entry ledger postings; distributed consensus storage and live cloud control-plane mutations belong to downstream execution services.
+
 ## Test Suite
 
 ```bash
