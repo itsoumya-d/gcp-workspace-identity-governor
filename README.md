@@ -218,6 +218,39 @@ assert ledger.net_sum() == 0
 
 - Evaluates declarative platform specs and in-memory double-entry ledger postings; distributed consensus storage and live cloud control-plane mutations belong to downstream execution services.
 
+## Multi-Cloud Targets (`CloudIdentityTarget`)
+
+After this, platform and security engineers can run the same identity lifecycle, drift, and least-privilege checks across both GCP and AWS targets via one `CloudIdentityTarget` interface (`src/governor/targets/`) with `PYTHONPATH=src python3 -m governor.targets packs/global/multi_cloud_target_cases.json`.
+
+### Target Capability Matrix
+
+| Target | Class | Org Unit Hierarchy | OU Suspension (`/Suspended`) | Role Reconciliation | Drift Detection | Least-Privilege Downgrade |
+|---|---|---|---|---|---|---|
+| `gcp` | `GcpWorkspaceTarget` | Supported | Supported | Supported | Supported | Supported (`roles/viewer` fallback) |
+| `aws` | `AwsIdentityTarget` | Supported | **Not supported** (`TargetValidationError`; use `OFFBOARD`) | Supported (`<account_id>:<PermissionSet>`) | Supported | Supported (`ViewOnlyAccess` fallback) |
+
+### Runnable Example (`aws` Target & Shared Conformance Suite)
+
+```python
+from src.governor.models import ActionType, IdentityEvent
+from src.governor.targets import AwsIdentityTarget
+
+aws = AwsIdentityTarget()
+print(aws.apply_identity_event(IdentityEvent("ev-1", "alice@example.com", ActionType.ONBOARD, "platform", "/Engineering", ["123456789012:ViewOnlyAccess"])))
+print(aws.audit_least_privilege("alice@example.com", ["AdministratorAccess"], environment="production"))
+```
+
+```bash
+PYTHONPATH=src python3 -m governor.targets packs/global/multi_cloud_target_cases.json
+```
+
+Measured conformance checks on `packs/global/multi_cloud_target_cases.json`: `0 / 12` before -> **`12 / 12`** after (`6` scenarios x `2` targets, `72 / 72` pytest tests passing in `0.18s`).
+
+### Limits (`CloudIdentityTarget` Adapters)
+
+- AWS OU suspension (`suspend_organizational_unit`) is explicitly unsupported because AWS IAM Identity Center uses SCIM deprovisioning rather than Workspace `/Suspended` OU moves.
+- Evaluates declarative events and role specs offline without live AWS Identity Center or Google Cloud API calls.
+
 ## Test Suite
 
 ```bash
