@@ -51,6 +51,15 @@ from .platform_architecture_gate import (
     audit_platform_architecture,
     run_architecture_and_ledger_benchmark,
 )
+from .targets import (
+    AwsIdentityTarget,
+    CAPABILITY_KEYS,
+    CloudIdentityTarget,
+    GcpWorkspaceTarget,
+    TARGET_CAPABILITY_TABLE,
+    TargetValidationError,
+    evaluate_conformance_file,
+)
 
 __all__ = [
     "ActionType",
@@ -96,4 +105,11 @@ __all__ = [
     "validate_platform_spec",
     "audit_platform_architecture",
     "run_architecture_and_ledger_benchmark",
+    "AwsIdentityTarget",
+    "CAPABILITY_KEYS",
+    "CloudIdentityTarget",
+    "GcpWorkspaceTarget",
+    "TARGET_CAPABILITY_TABLE",
+    "TargetValidationError",
+    "evaluate_conformance_file",
 ]
