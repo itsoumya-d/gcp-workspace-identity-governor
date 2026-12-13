@@ -78,5 +78,20 @@
     "jurisdiction": "nl",
     "checked_on": "2026-12-05",
     "rule_ids": ["NL-AP-GDPR-EEA-TRANSFER"]
+  },
+  "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/": {
+    "jurisdiction": "gb",
+    "checked_on": "2026-12-13",
+    "rule_ids": ["GB-ICO-UKGDPR-BREACH-72H"]
+  },
+  "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/": {
+    "jurisdiction": "gb",
+    "checked_on": "2026-12-13",
+    "rule_ids": ["GB-ICO-UKGDPR-SECURITY"]
+  },
+  "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/": {
+    "jurisdiction": "gb",
+    "checked_on": "2026-12-13",
+    "rule_ids": ["GB-ICO-UKGDPR-RESTRICTED-TRANSFER"]
   }
 }

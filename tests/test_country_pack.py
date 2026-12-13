@@ -22,7 +22,7 @@ def test_unknown_country_raises_clear_error():
         load_country_pack("xyz_invalid")
     assert "Unsupported country pack 'xyz_invalid'" in str(excinfo.value)
     assert "Available packs:" in str(excinfo.value)
-    for code in ("global", "in", "nl", "nz", "sg"):
+    for code in ("gb", "global", "in", "nl", "nz", "sg"):
         assert code in str(excinfo.value)
 
 
@@ -377,6 +377,94 @@ def test_nl_fixed_eval_suite_refusals_and_grants():
     assert all(c["expected_compliant"] is True for c in cases[6:])
 
     gov = JurisdictionGovernor(country="nl")
+    method_map = {
+        "logging": gov.audit_logging_policy,
+        "data_protection": gov.audit_data_protection_policy,
+        "cross_border_disclosure": gov.audit_cross_border_disclosure,
+    }
+    for case in cases:
+        res = method_map[case["policy_check"]](**case["inputs"])
+        assert res["compliant"] is case["expected_compliant"], case["case_id"]
+        assert res["action"] == case["expected_action"], case["case_id"]
+
+
+def test_gb_pack_loads_official_rules():
+    pack = load_country_pack("gb")
+    assert pack.country == "gb"
+    assert len(pack.rules) == 3
+
+    rule_ids = {r.id for r in pack.rules}
+    assert "GB-ICO-UKGDPR-BREACH-72H" in rule_ids
+    assert "GB-ICO-UKGDPR-SECURITY" in rule_ids
+    assert "GB-ICO-UKGDPR-RESTRICTED-TRANSFER" in rule_ids
+
+
+def test_gb_ico_breach_72_hour_notification_rule():
+    # Official Source: https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/
+    src = "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/"
+    gov = JurisdictionGovernor(country="gb")
+    rule = gov.pack.get_rule("GB-ICO-UKGDPR-BREACH-72H")
+    assert rule is not None
+    assert rule.source_url == src
+    assert rule.values["incident_reporting_window_hours"] == 72
+
+    viol = gov.audit_logging_policy(retention_days=90, reporting_hours=96)
+    assert viol["compliant"] is False
+    assert viol["action"] == "ESCALATE_BREACH_NOTIFICATION"
+
+    comp = gov.audit_logging_policy(retention_days=90, reporting_hours=72)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["max_reporting_window_hours"] == 72
+    assert comp["source_url"] == src
+
+
+def test_gb_ico_security_principle_rule():
+    # Official Source: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/
+    src = "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/"
+    gov = JurisdictionGovernor(country="gb")
+    assert gov.pack.get_rule("GB-ICO-UKGDPR-SECURITY").source_url == src
+
+    viol = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=True, has_reasonable_safeguards=True
+    )
+    assert viol["compliant"] is False
+    assert viol["indexing_compliant"] is False
+    assert viol["action"] == "RESTRICT_UNPROTECTED_DATA_ACCESS"
+
+    comp = gov.audit_data_protection_policy(
+        has_cmek=False, allows_unrestricted_indexing=False, has_reasonable_safeguards=True
+    )
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+
+def test_gb_ico_restricted_transfer_rule():
+    # Official Source: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/
+    src = "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/"
+    gov = JurisdictionGovernor(country="gb")
+    assert gov.pack.get_rule("GB-ICO-UKGDPR-RESTRICTED-TRANSFER").source_url == src
+
+    viol = gov.audit_cross_border_disclosure(target_subject_to_nz_act=True)
+    assert viol["compliant"] is False
+    assert viol["action"] == "BLOCK_OVERSEAS_DISCLOSURE"
+
+    comp = gov.audit_cross_border_disclosure(has_enforceable_clauses=True)
+    assert comp["compliant"] is True
+    assert comp["action"] == "APPROVED"
+    assert comp["source_url"] == src
+
+
+def test_gb_fixed_eval_suite_refusals_and_grants():
+    # Refusals tested first (6/6), followed by grants tested (6/6), from packs/gb/eval_cases.json
+    repo_root = pathlib.Path(__file__).resolve().parent.parent
+    cases = json.loads((repo_root / "packs" / "gb" / "eval_cases.json").read_text(encoding="utf-8"))
+    assert len(cases) == 12
+    assert all(c["expected_compliant"] is False for c in cases[:6])
+    assert all(c["expected_compliant"] is True for c in cases[6:])
+
+    gov = JurisdictionGovernor(country="gb")
     method_map = {
         "logging": gov.audit_logging_policy,
         "data_protection": gov.audit_data_protection_policy,
