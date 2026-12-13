@@ -1,0 +1,37 @@
+[
+  {
+    "id": "GB-ICO-UKGDPR-BREACH-72H",
+    "domain": "logging",
+    "what_it_decides": "Requires organisations to report notifiable personal data breaches to the UK Information Commissioner's Office (ICO) within 72 hours of becoming aware of them under UK GDPR / DPA 2018 and keep records of all breaches.",
+    "values": {
+      "incident_reporting_window_hours": 72,
+      "min_log_retention_days": null,
+      "require_centralised_logging": true
+    },
+    "source_url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/",
+    "checked_on": "2026-12-13"
+  },
+  {
+    "id": "GB-ICO-UKGDPR-SECURITY",
+    "domain": "data_protection",
+    "what_it_decides": "Mandates appropriate technical and organisational measures under the UK GDPR security principle to ensure confidentiality, integrity, availability, and timely restoration of personal data systems.",
+    "values": {
+      "require_reasonable_safeguards": true,
+      "prohibit_unrestricted_data_indexing": true,
+      "require_cmek_encryption": false
+    },
+    "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+    "checked_on": "2026-12-13"
+  },
+  {
+    "id": "GB-ICO-UKGDPR-RESTRICTED-TRANSFER",
+    "domain": "cross_border_disclosure",
+    "what_it_decides": "Requires every restricted personal data transfer outside the United Kingdom to a separate legal entity to be covered by UK adequacy regulations, appropriate safeguards (such as IDTA/Addendum), or a statutory derogation.",
+    "values": {
+      "require_comparable_safeguards_or_consent": true,
+      "allow_nz_carrying_on_business": false
+    },
+    "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/",
+    "checked_on": "2026-12-13"
+  }
+]
