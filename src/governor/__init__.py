@@ -74,6 +74,14 @@ from .service_lifecycle import (
     run_service_lifecycle_benchmark,
     validate_service_audit_spec,
 )
+from .mcp_gateway_policy import (
+    GatewayDecision,
+    GatewayInvocationSpec,
+    GatewayPolicyError,
+    McpToolRoute,
+    evaluate_gateway_request,
+    run_gateway_policy_benchmark,
+)
 
 __all__ = [
     "ActionType",
@@ -138,4 +146,10 @@ __all__ = [
     "audit_it_service_lifecycle",
     "run_service_lifecycle_benchmark",
     "validate_service_audit_spec",
+    "GatewayDecision",
+    "GatewayInvocationSpec",
+    "GatewayPolicyError",
+    "McpToolRoute",
+    "evaluate_gateway_request",
+    "run_gateway_policy_benchmark",
 ]
