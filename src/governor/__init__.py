@@ -60,6 +60,20 @@ from .targets import (
     TargetValidationError,
     evaluate_conformance_file,
 )
+from .service_lifecycle import (
+    AssetStatus,
+    InfrastructureAssetSpec,
+    ServiceAuditSpec,
+    ServiceFinding,
+    ServiceGovernanceError,
+    ServiceGovernanceReport,
+    SoftwareSeatAllocation,
+    UserLifecycleState,
+    VendorSLARecord,
+    audit_it_service_lifecycle,
+    run_service_lifecycle_benchmark,
+    validate_service_audit_spec,
+)
 
 __all__ = [
     "ActionType",
@@ -112,4 +126,16 @@ __all__ = [
     "TARGET_CAPABILITY_TABLE",
     "TargetValidationError",
     "evaluate_conformance_file",
+    "AssetStatus",
+    "InfrastructureAssetSpec",
+    "ServiceAuditSpec",
+    "ServiceFinding",
+    "ServiceGovernanceError",
+    "ServiceGovernanceReport",
+    "SoftwareSeatAllocation",
+    "UserLifecycleState",
+    "VendorSLARecord",
+    "audit_it_service_lifecycle",
+    "run_service_lifecycle_benchmark",
+    "validate_service_audit_spec",
 ]
