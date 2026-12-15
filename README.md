@@ -275,6 +275,20 @@ from governor import run_service_lifecycle_benchmark
 print(run_service_lifecycle_benchmark())
 ```
 
+## AI Gateway, MCP Tool Access & Identity Policy Gate
+
+`evaluate_gateway_request` (`src/governor/mcp_gateway_policy.py`) validates AI model/MCP gateway calls across authentication (`oidc`/`oauth2`/`api_key`), `mTLS` verification, required OAuth scopes, MCP tool allowlists, latency SLAs, and token budgets with secret redaction in error telemetry.
+
+```bash
+PYTHONPATH=src python3 -m governor.mcp_gateway_policy --eval
+PYTHONPATH=src python3 -m pytest -v tests/test_mcp_gateway_policy.py
+```
+
+Measured with `PYTHONPATH=src python3 -m governor.mcp_gateway_policy --eval`: permissive pass-through baseline **`5 / 12` policy decisions correct** -> **`12 / 12` policy decisions correct** (`allowed=5, denied=7`).
+
+### Limits
+- Evaluates structured gateway invocation and route policy specs deterministically in process (or via injected `policy_probe` callbacks) rather than running live Envoy/HTTP proxies.
+
 ## Test Suite
 
 ```bash
