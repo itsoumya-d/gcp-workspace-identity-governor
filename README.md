@@ -259,6 +259,22 @@ Measured conformance checks on `packs/global/multi_cloud_target_cases.json`: `0 
 - AWS OU suspension (`suspend_organizational_unit`) is explicitly unsupported because AWS IAM Identity Center uses SCIM deprovisioning rather than Workspace `/Suspended` OU moves.
 - Evaluates declarative events and role specs offline without live AWS Identity Center or Google Cloud API calls.
 
+## IT Service Lifecycle, License Reclamation & Vendor SLA Governance
+
+`src/governor/service_lifecycle.py` extends identity lifecycle governance to studio/regional IT enterprise operations:
+
+- **Orphaned Seat & MFA Audit**: Detects software/SaaS allocations (`Google Workspace`, `AWS`, `Perforce`, creative/cloud suites) tied to `offboarded` or `suspended` users, quantifies recoverable monthly spend, and flags active seats missing MFA.
+- **Infrastructure Patch, Backup & Warranty SLA Enforcement**: Audits workstations, render nodes, firewalls, shared storage filers, and VCS servers against patch age SLAs, verified backups, and warranty buffer windows while ignoring decommissioned hardware.
+- **Vendor SLA & Renewal Governance**: Flags observed uptime below contractual SLA targets, p95 response latency breaches, and upcoming contract notice windows.
+
+### Quickstart & Benchmark
+
+```python
+from governor import run_service_lifecycle_benchmark
+
+print(run_service_lifecycle_benchmark())
+```
+
 ## Test Suite
 
 ```bash
