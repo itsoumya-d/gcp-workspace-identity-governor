@@ -294,3 +294,12 @@ Measured with `PYTHONPATH=src python3 -m governor.mcp_gateway_policy --eval`: pe
 ```bash
 python -m pytest -v
 ```
+
+## How it stays current
+
+`scripts/watch.py` checks every official source URL in `sources.lock.json` daily via `.github/workflows/watch.yml` (`0 6 * * *` UTC and `workflow_dispatch`), strips HTML markup, hashes normalized text with SHA-256, and writes `watch/<country>/<YYYY-MM-DD>.json` plus `watch/latest.json` only when a source hash changes.
+
+- **Run locally:** `python3 scripts/watch.py` (always exits `0`; unreachable or slow pages are listed in the JSON run summary and retried tomorrow).
+- **Runtime warning:** `governor.source_watch.check_source_freshness` reads `WatchSettings(country, timezone)` (defaulting to the system time zone) and warns when a pack's `checked_on` date is older than the newest source change recorded in `watch/latest.json`.
+- **Human approval:** The workflow never edits `packs/*/rules.json` automatically; it commits the dated snapshot and opens a GitHub issue (`Source changed: <country>`) for a human reviewer to approve every rule change.
+
