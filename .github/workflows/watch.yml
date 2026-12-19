@@ -1,0 +1,43 @@
+name: Daily Source Watch
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check official sources
+        id: check
+        run: |
+          python3 scripts/watch.py > watch-summary.json || true
+          cat watch-summary.json
+          if [ -n "$(git status --porcelain watch/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit watch snapshot and open review issue
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch/
+          git commit -m "chore(watch): record official source change snapshot"
+          git push
+          COUNTRIES=$(python3 -c "import json; d=json.load(open('watch-summary.json')); print(', '.join(sorted({c['country'] for c in d.get('changed', [])})) or 'sources')")
+          gh issue create \
+            --title "Source changed: ${COUNTRIES}" \
+            --body "Automated daily watch detected a content hash change in official sources for: **${COUNTRIES}**. Review the dated snapshot under \`watch/\` before approving any update to \`packs/\`. Rules are never edited automatically."
