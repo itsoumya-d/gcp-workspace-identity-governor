@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-12-20",
+    "country": "in",
+    "rule_ids": [
+      "IN-RBI-2023-PRIVILEGED-ACCESS"
+    ],
+    "url": "https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111",
+    "old_hash": "f3841f95acfa9a2519c1d4613c69a9c1313b3970cb22db18752baece5d4dab6f",
+    "new_hash": "dde7c7f389003608f61c127a81bc80546ce6776536725f129a86c25337188674",
+    "changed_lines": [
+      "+171",
+      "+st",
+      "+Special SLBC Meeting for the State of Rajasthan",
+      "-Data Releases"
+    ]
+  }
+]
