@@ -303,3 +303,15 @@ python -m pytest -v
 - **Runtime warning:** `governor.source_watch.check_source_freshness` reads `WatchSettings(country, timezone)` (defaulting to the system time zone) and warns when a pack's `checked_on` date is older than the newest source change recorded in `watch/latest.json`.
 - **Human approval:** The workflow never edits `packs/*/rules.json` automatically; it commits the dated snapshot and opens a GitHub issue (`Source changed: <country>`) for a human reviewer to approve every rule change.
 
+## Service Auth API Gate (`governor.service_auth_api`)
+
+`sign_service_token`, `verify_service_token`, and `authorize_request` enforce deny-by-default HMAC-SHA256 bearer verification (constant-time signature check, strict `exp > now_ts` boundary, scope checks) while redacting bearer tokens, API keys, and query secrets from every audit log line.
+
+```bash
+PYTHONPATH=src python3 -m governor.service_auth_api --eval
+PYTHONPATH=src python3 -m pytest -v tests/test_service_auth_api.py
+```
+
+Measured on the 12-case fixture (`7` refusals, `5` grants, `6/6` tests passing): header-presence baseline **`6 / 12`** -> `authorize_request` **`12 / 12` (`refusals=7/7, grants=5/5`)**. Limits: validates HMAC-SHA256 tokens and injected `policy_loader` callbacks in process without connecting to live OIDC/JWKS servers.
+
+
