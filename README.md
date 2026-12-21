@@ -314,4 +314,9 @@ PYTHONPATH=src python3 -m pytest -v tests/test_service_auth_api.py
 
 Measured on the 12-case fixture (`7` refusals, `5` grants, `6/6` tests passing): header-presence baseline **`6 / 12`** -> `authorize_request` **`12 / 12` (`refusals=7/7, grants=5/5`)**. Limits: validates HMAC-SHA256 tokens and injected `policy_loader` callbacks in process without connecting to live OIDC/JWKS servers.
 
+## Integration with `govpass`
+
+[`govpass`](https://github.com/itsoumya-d/govpass) consumes this repository's public `python3 -m governor.targets <cases.json>` JSON output (`checks_total`, `checks_passed`, `results[]`) to gate multi-cloud agent/UI rollouts on conformance pass, target coverage, drift status, and least-privilege production roles (`6/12` baseline -> `12/12` gated).
+Run end to end from `govpass`: `node integrations/gcp-workspace-identity-governor/example.mjs --governor-dir ../gcp-workspace-identity-governor`
+
 
