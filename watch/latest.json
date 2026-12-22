@@ -2,7 +2,7 @@
   "countries": {
     "in": {
       "changed_url": "https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111",
-      "last_changed": "2026-12-21",
+      "last_changed": "2026-12-22",
       "rule_ids": [
         "IN-RBI-2023-PRIVILEGED-ACCESS"
       ]
@@ -13,7 +13,7 @@
       "country": "global",
       "hash": "3d3a3d0e28a8e884fe3697bb42c33b4ee0aa8e6090dbbd5ef3bce80c9f1c8ce7",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "GLOBAL-IAM-01"
       ],
@@ -23,7 +23,7 @@
       "country": "global",
       "hash": "a83e116d8009f3325cc1c970b1f1d87ad8e8404ee477948edeb466f699628aec",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "GLOBAL-SEC-02"
       ],
@@ -33,7 +33,7 @@
       "country": "global",
       "hash": "c183887f326037dc3bb2465e106292fabed0c13516143909f19fc8b6b93f8d51",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "GLOBAL-K8S-03"
       ],
@@ -41,19 +41,19 @@
     },
     "https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111": {
       "country": "in",
-      "hash": "c6ce62facf9855b13d0cdb349e1a7bd8c9532ffca8833935f23ff27f21d30b23",
-      "last_changed": "2026-12-21",
-      "last_checked": "2026-12-21",
+      "hash": "0544a4d4d11dd073f48ffa59802d5ddd130c092a0202eb1d69fd6b06aee9c60b",
+      "last_changed": "2026-12-22",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "IN-RBI-2023-PRIVILEGED-ACCESS"
       ],
-      "text": "Home | Official website of Reserve Bank of India\n\u092d\u093e\u0930\u0924\u0940\u092f \u0930\u093f\u091c\u093c\u0930\u094d\u0935 \u092c\u0948\u0902\u0915 \u0915\u0940 \u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0935\u0947\u092c\u0938\u093e\u0907\u091f \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948\nWelcome to official website of Reserve Bank of India\n\u0935\u0947\u092c\u0938\u093e\u0907\u091f \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0905\u092a\u0928\u0940 \u092a\u0938\u0902\u0926\u0940\u0926\u093e \u092d\u093e\u0937\u093e \u0915\u093e \u091a\u092f\u0928 \u0915\u0930\u0947\u0902\nSelect your Preferred Language to Access the Website\n\u092e\u0947\u0930\u093e \u091a\u092f\u0928\u093f\u0924 \u0935\u093f\u0915\u0932\u094d\u092a \u092f\u093e\u0926 \u0930\u0916\u0947\u0902 / Remember my choice\n\u0939\u093f\u0902\u0926\u0940\nEnglish\nX\nSkip to main content\n|\nNot Pressed\nChange Language\n\u0939\u093f\u0902\u0926\u0940\nSearch the Website\nSearch\nHome\nAbout Us \u25bc\nAbout Us\nOrganisation & Functions\n\u25b6\nOrganisation Structure\nDepartments\nOffices\nTraining Establishment\n\u25b6\nCollege of Agricultural Banking\nReserve Bank Staff College\nCollege of Supervisors\nRBI's Functions and Working\nGovernors\nDeputy Governors\nExecutive Directors\nMedia Kit\nCommunication Policy of RBI\nSources of Information\n\u25b6\nAnnual Publications\nHalf-yearly Publications\nQuarterly Publications\nMonthly Publications\nWeekly Publications\nOccasional Publications\nSDDS\nNSDP\nData Releases\nPublications available on Subscription\nGeneral Information\nRBI History\nMuseum\n\u25b6\nThe RBI Museum\nRBI Monetary Museum\nNotifications \u25bc\nNotifications\nMaster Directions\nMaster Circulars\nAmendment Directions\nDraft Notifications/Guidelines\n\u25b6\nDraft Notifications/Guidelines\nDraft Directions (RE-wise)\nIndex To RBI Circulars\nStandalone Circulars\nCirculars Withdrawn\nPress Releases\nSpeeches & Media Interactions \u25bc\nSpeeches\nMedia Interactions\nMemorial Lectures\nPodcasts\nPublications \u25bc\nBiennial\nAnnual\nHalf-Yearly\nQuarterly\nBi-monthly\nMonthly\nWeekly\nOccasional\nReports\nWorking Papers\nLegal Framework \u25bc\nAct\nRules\nRegulations\nSchemes\nResearch \u25bc\nExternal Research Schemes\nRBI Occasional Papers\nWorking Papers\nRBI Bulletin\nHistory\nDRG Studies\nKLEMS\nState Statistics and Finances\nStatistics \u25bc\nData Releases\nDatabase on Indian Economy\nPublic Debt Statistics\nRegulatory Reporting \u25bc\nList of Returns\nData Definition\nValidation rules/ Taxonomy\nList of RBI Reporting Portals\nFAQs of RBI Reporting Portals\n\u25ba\n\u23f8\nHome-Reserve Bank of India\nPREAMBLE\n\u201cto regulate the issue of Bank notes and keeping of reserves with a view to securing monetary stability in India and generally to operate the currency and credit system of the country to its advantage; to have a modern monetary policy framework to meet the challenge of an increasingly complex economy, to maintain price stability while keeping in mind the objective of growth.\u201d\n1.\nCurrent\nRates\nPolicy Rates\nPolicy Repo Rate\n: 6.00%\nStanding Deposit Facility Rate\n: 5.75%\nMarginal Standing Facility Rate\n: 6.25%\nBank Rate\n: 6.25%\nFixed Reverse Repo Rate\n: 3.35%\nReserve Ratios\nCRR\n: 3.00%\nSLR\n: 18.00%\nExchange Rates\nINR / 1 USD\n: 92.3532\nINR / 1 GBP\n: 118.0163\nINR / 1 EUR\n: 98.6689\nINR / 100 JPY\n: 57.0500\nINR / 1 AED\n: 25.1444\nINR / 10000 IDR\n: 50.1538\nINR / 1 RUB*\n: 1.1095\n(As at 1.00pm of December 21, 2026)\n*(As at 3.00pm of December 21, 2026)\n(Source : FBIL)\nArchives\nLending / Deposit Rates\nBase Rate\n: 8.40% - 10.00%\nMCLR (Overnight)\n: 7.85% - 8.20%\nSavings Deposit Rate\n: 2.50%\nTerm Deposit Rate > 1 Year\n: 6.00% - 6.80%\nMarket Trends\nMoney Market\nCall Rates\n: -% *\n*\nas on\nDecember 20, 2026\nGovernment Securities Market\n6.20% GS 2029\n: 6.8433% #\n6.53% GS 2031\n: 7.1184% #\n6.94% GS 2036\n: 7.2289% #\n7.06% GS 2041\n: 7.3919% #\n7.63% GS 2056\n: 7.6724% #\n91 day T-bills\n: 6.1342%*\n182 day T-bills\n: 6.6400%*\n364 day T-bills\n: 6.7300%*\n*\ncut-off at the last auction\n#\nas on\nDecember 18, 2026\nCapital Market\nS&P BSE Sensex\n: 83654.40 *\nNifty 50\n: 25728.55 *\n*\nas on\nDecember 18, 2026\n2.\nConnect\n2 Regulate\nConnect 2 Regulate\n3.\nRBI\nRegulated Entities\nRBI Regulated Entities\nWhat's New\nSections\nUpdated Today\nCitizen's Corner\nReKYC\nRBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026\n171\nst\nSpecial SLBC Meeting for the State of Rajasthan\nMinutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026\n626\nth\nMeeting of Central Board of the Reserve Bank of India\nGovernor\u2019s Interaction with MSMEs and Banks\nRBI Issues Amendment Directions on \u2018Branch Authorisation\u2019\nRBI issues Draft Amendment Directions on \u2018Internal Grievance Redress Mechanism\u2019\nFinal Directions on Concentration Norms of RCBs\nDevelopments in India\u2019s Balance of Payments for the Month of October 2026\nReserve Bank invites public comments on the draft \u201cReserve Bank of India (Non-Banking Financial Companies \u2013 Acquisition of Shareholding or Control) Amendment Directions, 2026\u201d\nGuidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026\nSecond Meeting of Payments Regulatory Board\nReport of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology\nRBI issues Draft Amendment Directions for \u2018Disclosure of Interest Rates on Loans by Regulated Entities\u2019\nRBI invites public comments on the draft Framework for Issuance of Bonds by banks\nReserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026\nPenal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate\nStanding Liquidity Facility for Primary Dealers\nStatement on Developmental and Regulatory Policies December 4, 2026\nGovernor\u2019s Statement, December 4, 2026\nMonetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026\nMaster Direction - Risk Management and Inter-Bank Dealings\nRisk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) \u2013 Amendment\nRBI issues \u2018Guidance on Regulatory Principles for Model Risk Management, 2026\u2019\nRBI issues Reserve Bank of India (Universal Banks \u2013 Licensing) Amendment Guidelines, 2026 on Voluntary transition of Small Finance Banks to Universal Banks\nTransparency in Cross-border and FX Transactions: Disclosure by ADs\nRBI invites public comments on the Draft \u201cReserve Bank of India (Treatment of Wilful Defaulters and Large Defaulters) Directions, 2026\u201d\nRBI invites public comments on the draft Amendment Directions for review of deposit acceptance norms for NBFCs and HFCs\nRBI releases Annual Report of Ombudsman Scheme, 2025-26\nIndia\u2019s Debt Markets: Shaping the Next Chapter - Address by Shri Rohit Jain, Deputy Governor, Reserve Bank of India, at the FIMMDA Connect Event in Mumbai on December 1, 2026\nRecruitment related Announcements\nView\nMore\nwhat\u2019s new items\nMaster Directions\nPublications Weekly\nTenders Awarded\nData Releases\nPress Releases\nTenders\nRBI Kehta Hai\nIndian Currency\nCitizen's Charter\nComplaints\nRBI Regulated Entities\nOpportunities @RBI\nBank Holidays\nRight to Information Act\nBanking Glossary\nContact Us\nDLA\u2019s deployed by Regulated Entities\nYour Money, Your Right\nUnclaimed Assets - Booklet\nFunctionwise\nSites\nMonetary Policy\nOverview\nMonetary Policy Statements\nNotifications\nPress Release\nSpeeches\nBanker to Governments and Banks\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nGlossary\nCurrency Management\nOverview\nNotifications\nPress Release\nSpeeches\nCurrency Data\nFAQs\nRight to Information Act- Disclosure log\nIndian Currency\nMANI-Mobile Aided Note Identifier\nAll You Wanted To Know About SBNs\nMint Street Memos\nHistory/Records\nConsumer Education and Protection\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nInformation Useful to Customer\nFor Common Person\nDebt Management\nOverview\nNotifications\nForms\nPress Release\nSpeeches\nFAQs\nPublic Debt Statistics\nEnforcement\nOverview\nNotifications\nPress Release\nExternal Investments and Operations\nOverview\nPress Release\nStatistics\nFinancial Inclusion and Development\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nFinancial Markets\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nFinancial Markets Watch\nHistory/Records\nFinancial Stability Analysis\nOverview\nPress Release\nSpeeches\nReports\nFinTech\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nPublications / Forms\nPublications\nForms\nRBI Initiatives\nRegulatory Sandbox\nInter- operable Regulatory Sandbox\nReserve Bank Innovation Hub\nHaRBInger 2021\nHaRBInger 2023\nHaRBInger 2024\nHaRBInger 2025\nG20 TechSprint 2023\nForeign Exchange Management\nOverview\nRules\nRegulations\nMaster Directions\nCirculars\nForms\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nFEMA\nHistory/Records\nInternational Relations\nOverview\nPress Release\nSpeeches\nReports and Publications\nPayment and Settlement Systems\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nInformation Useful to Banks/FIs\nPayments Data\nHistory/Records\nRegulation\nMaster Directions\nStandalone Circulars\nMaster Circulars\nDraft Directions (RE Wise)\nAmendment Directions\nCirculars Withdrawn\nCommercial Banking\nOverview\nSustainable Finance\nForms\nPress Release\nRight to Information Act- Disclosure log\nFor Bankers\nHistory/Records\nCo-operative Banking\nOverview\nForms\nPress Release\nRight to Information Act- Disclosure log\nHistory/Records\nNon-Banking\nOverview\nForms\nPress Release\nRight to Information Act- Disclosure log\nNBFCs\nHistory/Records\nDEA Fund\nList Of Documents\nList Of Entities\nHandbook on Regulations at a Glance\nFramework for Formulation of Regulations\nSupervision\nMaster Directions\nCirculars Withdrawn\nResearch\nOverview\nNotifications\nForms\nPress Release\nWorking Papers\nSpeeches\nFAQs\nResearch Portal\nTop\nBack to previous page\nMore\nLinks :\nBank Holidays\nBanking Glossary\nCitizen's Charter\nComplaints\nContact Us\nCOVID-19 Measures\nE-LMS\nEvents\nFAQs\nFinancial Education\nForms\nIFSC/MICR Codes\nImportant Websites\nOpportunities\n@\nRBI\nRBI Clarifications\nRBI Kehta Hai\nRBI\u2019s Vision and Values\n(652 KB)\nRight to Information Act\nTenders\nFollow\nRBI\nRSS\nTwitter\nYouTube\nInstagram\nFacebook\nLinkedIn\n\u00a9 Reserve Bank of India. All Rights Reserved.\nSitemap\n|\nDisclaimer and Website Policies\nWebsite owned and managed by Reserve Bank of India. Contact us on helpdoc[at]rbi[dot]org[dot]in\nWebsite last updated date: Dec 21, 2026\nWeb Information Manager\nAccessibility Statement\n(133 KB)\n|\nScreen Reader and Accessibility Help\nSupports: Google Chrome 147+ | Firefox 150+ | Microsoft Edge Version 147+ | Safari 17+"
+      "text": "Home | Official website of Reserve Bank of India\n\u092d\u093e\u0930\u0924\u0940\u092f \u0930\u093f\u091c\u093c\u0930\u094d\u0935 \u092c\u0948\u0902\u0915 \u0915\u0940 \u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0935\u0947\u092c\u0938\u093e\u0907\u091f \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948\nWelcome to official website of Reserve Bank of India\n\u0935\u0947\u092c\u0938\u093e\u0907\u091f \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0905\u092a\u0928\u0940 \u092a\u0938\u0902\u0926\u0940\u0926\u093e \u092d\u093e\u0937\u093e \u0915\u093e \u091a\u092f\u0928 \u0915\u0930\u0947\u0902\nSelect your Preferred Language to Access the Website\n\u092e\u0947\u0930\u093e \u091a\u092f\u0928\u093f\u0924 \u0935\u093f\u0915\u0932\u094d\u092a \u092f\u093e\u0926 \u0930\u0916\u0947\u0902 / Remember my choice\n\u0939\u093f\u0902\u0926\u0940\nEnglish\nX\nSkip to main content\n|\nNot Pressed\nChange Language\n\u0939\u093f\u0902\u0926\u0940\nSearch the Website\nSearch\nHome\nAbout Us \u25bc\nAbout Us\nOrganisation & Functions\n\u25b6\nOrganisation Structure\nDepartments\nOffices\nTraining Establishment\n\u25b6\nCollege of Agricultural Banking\nReserve Bank Staff College\nCollege of Supervisors\nRBI's Functions and Working\nGovernors\nDeputy Governors\nExecutive Directors\nMedia Kit\nCommunication Policy of RBI\nSources of Information\n\u25b6\nAnnual Publications\nHalf-yearly Publications\nQuarterly Publications\nMonthly Publications\nWeekly Publications\nOccasional Publications\nSDDS\nNSDP\nData Releases\nPublications available on Subscription\nGeneral Information\nRBI History\nMuseum\n\u25b6\nThe RBI Museum\nRBI Monetary Museum\nNotifications \u25bc\nNotifications\nMaster Directions\nMaster Circulars\nAmendment Directions\nDraft Notifications/Guidelines\n\u25b6\nDraft Notifications/Guidelines\nDraft Directions (RE-wise)\nIndex To RBI Circulars\nStandalone Circulars\nCirculars Withdrawn\nPress Releases\nSpeeches & Media Interactions \u25bc\nSpeeches\nMedia Interactions\nMemorial Lectures\nPodcasts\nPublications \u25bc\nBiennial\nAnnual\nHalf-Yearly\nQuarterly\nBi-monthly\nMonthly\nWeekly\nOccasional\nReports\nWorking Papers\nLegal Framework \u25bc\nAct\nRules\nRegulations\nSchemes\nResearch \u25bc\nExternal Research Schemes\nRBI Occasional Papers\nWorking Papers\nRBI Bulletin\nHistory\nDRG Studies\nKLEMS\nState Statistics and Finances\nStatistics \u25bc\nData Releases\nDatabase on Indian Economy\nPublic Debt Statistics\nRegulatory Reporting \u25bc\nList of Returns\nData Definition\nValidation rules/ Taxonomy\nList of RBI Reporting Portals\nFAQs of RBI Reporting Portals\n\u25ba\n\u23f8\nHome-Reserve Bank of India\nPREAMBLE\n\u201cto regulate the issue of Bank notes and keeping of reserves with a view to securing monetary stability in India and generally to operate the currency and credit system of the country to its advantage; to have a modern monetary policy framework to meet the challenge of an increasingly complex economy, to maintain price stability while keeping in mind the objective of growth.\u201d\n1.\nCurrent\nRates\nPolicy Rates\nPolicy Repo Rate\n: 6.00%\nStanding Deposit Facility Rate\n: 5.75%\nMarginal Standing Facility Rate\n: 6.25%\nBank Rate\n: 6.25%\nFixed Reverse Repo Rate\n: 3.35%\nReserve Ratios\nCRR\n: 3.00%\nSLR\n: 18.00%\nExchange Rates\nINR / 1 USD\n: 92.6505\nINR / 1 GBP\n: 118.1038\nINR / 1 EUR\n: 98.9313\nINR / 100 JPY\n: 57.3300\nINR / 1 AED\n: 25.2249\nINR / 10000 IDR\n: 50.2424\nINR / 1 RUB*\n: 1.1216\n(As at 1.00pm of December 22, 2026)\n*(As at 3.00pm of December 22, 2026)\n(Source : FBIL)\nArchives\nLending / Deposit Rates\nBase Rate\n: 8.40% - 10.00%\nMCLR (Overnight)\n: 7.85% - 8.20%\nSavings Deposit Rate\n: 2.50%\nTerm Deposit Rate > 1 Year\n: 6.00% - 6.80%\nMarket Trends\nMoney Market\nCall Rates\n: 4.80% - 6.20% *\n*\nas on\nDecember 21, 2026\nGovernment Securities Market\n6.20% GS 2029\n: 6.8690% #\n6.53% GS 2031\n: 7.1428% #\n6.94% GS 2036\n: 7.2566% #\n7.06% GS 2041\n: 7.4123% #\n7.63% GS 2056\n: 7.7074% #\n91 day T-bills\n: 6.1342%*\n182 day T-bills\n: 6.6400%*\n364 day T-bills\n: 6.7300%*\n*\ncut-off at the last auction\n#\nas on\nDecember 21, 2026\nCapital Market\nS&P BSE Sensex\n: 83277.82 *\nNifty 50\n: 25562.55 *\n*\nas on\nDecember 21, 2026\n2.\nConnect\n2 Regulate\nConnect 2 Regulate\n3.\nRBI\nRegulated Entities\nRBI Regulated Entities\nWhat's New\nSections\nUpdated Today\nCitizen's Corner\nReKYC\nRBI Issues Amendment Directions harmonising and consolidating Control Functions\n34\nth\nMeeting of the FSDC Sub-Committee\nRBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026\n171\nst\nSpecial SLBC Meeting for the State of Rajasthan\nMinutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026\n626\nth\nMeeting of Central Board of the Reserve Bank of India\nGovernor\u2019s Interaction with MSMEs and Banks\nRBI Issues Amendment Directions on \u2018Branch Authorisation\u2019\nRBI issues Draft Amendment Directions on \u2018Internal Grievance Redress Mechanism\u2019\nFinal Directions on Concentration Norms of RCBs\nDevelopments in India\u2019s Balance of Payments for the Month of October 2026\nReserve Bank invites public comments on the draft \u201cReserve Bank of India (Non-Banking Financial Companies \u2013 Acquisition of Shareholding or Control) Amendment Directions, 2026\u201d\nGuidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026\nSecond Meeting of Payments Regulatory Board\nReport of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology\nRBI issues Draft Amendment Directions for \u2018Disclosure of Interest Rates on Loans by Regulated Entities\u2019\nRBI invites public comments on the draft Framework for Issuance of Bonds by banks\nReserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026\nPenal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate\nStanding Liquidity Facility for Primary Dealers\nStatement on Developmental and Regulatory Policies December 4, 2026\nGovernor\u2019s Statement, December 4, 2026\nMonetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026\nMaster Direction - Risk Management and Inter-Bank Dealings\nRisk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) \u2013 Amendment\nRBI issues \u2018Guidance on Regulatory Principles for Model Risk Management, 2026\u2019\nRBI issues Reserve Bank of India (Universal Banks \u2013 Licensing) Amendment Guidelines, 2026 on Voluntary transition of Small Finance Banks to Universal Banks\nTransparency in Cross-border and FX Transactions: Disclosure by ADs\nRBI invites public comments on the Draft \u201cReserve Bank of India (Treatment of Wilful Defaulters and Large Defaulters) Directions, 2026\u201d\nRBI invites public comments on the draft Amendment Directions for review of deposit acceptance norms for NBFCs and HFCs\nRBI releases Annual Report of Ombudsman Scheme, 2025-26\nIndia\u2019s Debt Markets: Shaping the Next Chapter - Address by Shri Rohit Jain, Deputy Governor, Reserve Bank of India, at the FIMMDA Connect Event in Mumbai on December 1, 2026\nRecruitment related Announcements\nView\nMore\nwhat\u2019s new items\nNotifications\nPress Releases\nData Releases\nTenders Awarded\nRBI Kehta Hai\nIndian Currency\nCitizen's Charter\nComplaints\nRBI Regulated Entities\nOpportunities @RBI\nBank Holidays\nRight to Information Act\nBanking Glossary\nContact Us\nDLA\u2019s deployed by Regulated Entities\nYour Money, Your Right\nUnclaimed Assets - Booklet\nFunctionwise\nSites\nMonetary Policy\nOverview\nMonetary Policy Statements\nNotifications\nPress Release\nSpeeches\nBanker to Governments and Banks\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nGlossary\nCurrency Management\nOverview\nNotifications\nPress Release\nSpeeches\nCurrency Data\nFAQs\nRight to Information Act- Disclosure log\nIndian Currency\nMANI-Mobile Aided Note Identifier\nAll You Wanted To Know About SBNs\nMint Street Memos\nHistory/Records\nConsumer Education and Protection\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nInformation Useful to Customer\nFor Common Person\nDebt Management\nOverview\nNotifications\nForms\nPress Release\nSpeeches\nFAQs\nPublic Debt Statistics\nEnforcement\nOverview\nNotifications\nPress Release\nExternal Investments and Operations\nOverview\nPress Release\nStatistics\nFinancial Inclusion and Development\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nFinancial Markets\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nFinancial Markets Watch\nHistory/Records\nFinancial Stability Analysis\nOverview\nPress Release\nSpeeches\nReports\nFinTech\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nPublications / Forms\nPublications\nForms\nRBI Initiatives\nRegulatory Sandbox\nInter- operable Regulatory Sandbox\nReserve Bank Innovation Hub\nHaRBInger 2021\nHaRBInger 2023\nHaRBInger 2024\nHaRBInger 2025\nG20 TechSprint 2023\nForeign Exchange Management\nOverview\nRules\nRegulations\nMaster Directions\nCirculars\nForms\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nFEMA\nHistory/Records\nInternational Relations\nOverview\nPress Release\nSpeeches\nReports and Publications\nPayment and Settlement Systems\nOverview\nNotifications\nPress Release\nSpeeches\nFAQs\nRight to Information Act- Disclosure log\nInformation Useful to Banks/FIs\nPayments Data\nHistory/Records\nRegulation\nMaster Directions\nStandalone Circulars\nMaster Circulars\nDraft Directions (RE Wise)\nAmendment Directions\nCirculars Withdrawn\nCommercial Banking\nOverview\nSustainable Finance\nForms\nPress Release\nRight to Information Act- Disclosure log\nFor Bankers\nHistory/Records\nCo-operative Banking\nOverview\nForms\nPress Release\nRight to Information Act- Disclosure log\nHistory/Records\nNon-Banking\nOverview\nForms\nPress Release\nRight to Information Act- Disclosure log\nNBFCs\nHistory/Records\nDEA Fund\nList Of Documents\nList Of Entities\nHandbook on Regulations at a Glance\nFramework for Formulation of Regulations\nSupervision\nMaster Directions\nCirculars Withdrawn\nResearch\nOverview\nNotifications\nForms\nPress Release\nWorking Papers\nSpeeches\nFAQs\nResearch Portal\nTop\nBack to previous page\nMore\nLinks :\nBank Holidays\nBanking Glossary\nCitizen's Charter\nComplaints\nContact Us\nCOVID-19 Measures\nE-LMS\nEvents\nFAQs\nFinancial Education\nForms\nIFSC/MICR Codes\nImportant Websites\nOpportunities\n@\nRBI\nRBI Clarifications\nRBI Kehta Hai\nRBI\u2019s Vision and Values\n(652 KB)\nRight to Information Act\nTenders\nFollow\nRBI\nRSS\nTwitter\nYouTube\nInstagram\nFacebook\nLinkedIn\n\u00a9 Reserve Bank of India. All Rights Reserved.\nSitemap\n|\nDisclaimer and Website Policies\nWebsite owned and managed by Reserve Bank of India. Contact us on helpdoc[at]rbi[dot]org[dot]in\nWebsite last updated date: Dec 22, 2026\nWeb Information Manager\nAccessibility Statement\n(133 KB)\n|\nScreen Reader and Accessibility Help\nSupports: Google Chrome 147+ | Firefox 150+ | Microsoft Edge Version 147+ | Safari 17+"
     },
     "https://www.autoriteitpersoonsgegevens.nl/en/themes/international/transfer-within-and-outside-the-eea": {
       "country": "nl",
       "hash": "fcd17ccacb80ef65b6aa259e4294b11a2769a0763ee010caa5e04d6d1b5ac530",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "NL-AP-GDPR-EEA-TRANSFER"
       ],
@@ -63,7 +63,7 @@
       "country": "nl",
       "hash": "5ac1a322afb1e78e41c2ca64dce84b4e147bdef0e6b628dff9c915ef618715a8",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "NL-AP-GDPR-BREACH-72H"
       ],
@@ -73,7 +73,7 @@
       "country": "nl",
       "hash": "d6e5826451b1e5f6d158e3eb3fd9fc7c760cfbef954436230af1e1c82597cfdb",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "NL-AP-GDPR-ART32-SECURITY"
       ],
@@ -83,7 +83,7 @@
       "country": "in",
       "hash": "078ebc4f676624943b12cdf21a8400488ae124fc904f65de36d00c03073eca45",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "IN-CERTIN-2022-LOGS"
       ],
@@ -93,7 +93,7 @@
       "country": "in",
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "IN-DPDPA-2023-DATA-PROTECTION"
       ],
@@ -103,7 +103,7 @@
       "country": "sg",
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "SG-PDPA-2012-PROTECTION"
       ],
@@ -113,7 +113,7 @@
       "country": "sg",
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "SG-PDPA-2012-BREACH-3DAYS"
       ],
@@ -123,7 +123,7 @@
       "country": "sg",
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "SG-PDPA-2012-TRANSFER-LIMITATION"
       ],
@@ -133,7 +133,7 @@
       "country": "nz",
       "hash": "e629b8e813da6ee17aeb3a5fe71fa864e9c04e248bb3cd747a8107e4287eb22f",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "NZ-PRIVACY-2020-IPP12-OVERSEAS"
       ],
@@ -143,7 +143,7 @@
       "country": "nz",
       "hash": "e4badad66273c449212ad14ba8166f950fd59bef56dd8b8b17f186525f9ee35d",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "NZ-PRIVACY-2020-IPP5-SECURITY"
       ],
@@ -153,7 +153,7 @@
       "country": "nz",
       "hash": "ff127aea35299bfaa3f466a4f6865c9463e881841bf61a18fafd040dce94ee3e",
       "last_changed": "2026-12-19",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "rule_ids": [
         "NZ-PRIVACY-2020-BREACH-72H"
       ],
