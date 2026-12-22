@@ -82,6 +82,16 @@ from .mcp_gateway_policy import (
     evaluate_gateway_request,
     run_gateway_policy_benchmark,
 )
+from .ml_cicd_gate import (
+    MlCicdError,
+    MlGateFinding,
+    MlPipelineDecision,
+    MlPipelinePolicy,
+    MlPipelineSpec,
+    audit_ml_pipeline,
+    evaluate_pipeline_manifest,
+    run_ml_cicd_benchmark,
+)
 
 __all__ = [
     "ActionType",
@@ -152,4 +162,12 @@ __all__ = [
     "McpToolRoute",
     "evaluate_gateway_request",
     "run_gateway_policy_benchmark",
+    "MlCicdError",
+    "MlGateFinding",
+    "MlPipelineDecision",
+    "MlPipelinePolicy",
+    "MlPipelineSpec",
+    "audit_ml_pipeline",
+    "evaluate_pipeline_manifest",
+    "run_ml_cicd_benchmark",
 ]
