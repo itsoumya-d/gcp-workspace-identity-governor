@@ -319,4 +319,18 @@ Measured on the 12-case fixture (`7` refusals, `5` grants, `6/6` tests passing):
 [`govpass`](https://github.com/itsoumya-d/govpass) consumes this repository's public `python3 -m governor.targets <cases.json>` JSON output (`checks_total`, `checks_passed`, `results[]`) to gate multi-cloud agent/UI rollouts on conformance pass, target coverage, drift status, and least-privilege production roles (`6/12` baseline -> `12/12` gated).
 Run end to end from `govpass`: `node integrations/gcp-workspace-identity-governor/example.mjs --governor-dir ../gcp-workspace-identity-governor`
 
+## ML Training & Deployment CI/CD Gate (`governor.ml_cicd_gate`)
+
+After this, platform engineers can validate ML training and deployment pipelines across reproducibility (`@sha256` image digest + 64-hex dataset SHA-256), IaC ownership, least-privilege IAM (GCP/AWS), secret-manager references, test/eval gates, GPU-hour budgets, and canary rollback readiness with one command:
+
+```bash
+PYTHONPATH=src python3 -m governor.ml_cicd_gate --eval
+PYTHONPATH=src python3 -m pytest -v tests/test_ml_cicd_gate.py
+```
+
+Measured on the 8-case bad-pipeline suite (`run_ml_cicd_benchmark`): naive always-deploy baseline blocks **`0 / 8`** -> `audit_ml_pipeline` blocks **`8 / 8`** with actionable `next_step` errors and CI-safe exit codes (`0` approve, `1` block, `2` usage; `7 / 7` pytest tests passing).
+
+### Limits
+- Validates declarative JSON pipeline manifests and optional injected `eval_loader` callbacks locally without dialing live GCP/AWS IAM, GPU schedulers, or container registries.
+
 
