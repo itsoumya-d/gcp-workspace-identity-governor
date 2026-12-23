@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-12-23",
+    "country": "nl",
+    "rule_ids": [
+      "NL-AP-GDPR-EEA-TRANSFER"
+    ],
+    "url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/international/transfer-within-and-outside-the-eea",
+    "old_hash": "fcd17ccacb80ef65b6aa259e4294b11a2769a0763ee010caa5e04d6d1b5ac530",
+    "new_hash": "3657a3803f4f213b533399908976111a7b6c2f67f5a47b7ab2090ee2e062f5ed",
+    "changed_lines": [
+      "-EDPB clarifies rules for data sharing with third country authorities and approves EU Data Protection Seal certification",
+      "-04 December 2024",
+      "-Read this news item"
+    ]
+  }
+]
