@@ -334,3 +334,8 @@ Measured on the 8-case bad-pipeline suite (`run_ml_cicd_benchmark`): naive alway
 - Validates declarative JSON pipeline manifests and optional injected `eval_loader` callbacks locally without dialing live GCP/AWS IAM, GPU schedulers, or container registries.
 
 
+
+## Integration with `surface-karya`
+
+The public `JurisdictionGovernor(country=...).audit_logging_policy(...)` API integrates with [`surface-karya`](https://github.com/itsoumya-d/surface-karya) via `integrations/gcp-workspace-identity-governor/adapter.py`, gating agent-generated UI envelopes on both UI rubric verification and jurisdictional logging/breach-reporting compliance (`2 / 4 -> 4 / 4` decisions matched).
+Run end to end from `surface-karya`: `python3 integrations/gcp-workspace-identity-governor/run_example.py --governor-dir ../gcp-workspace-identity-governor`
