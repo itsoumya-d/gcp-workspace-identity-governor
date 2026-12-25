@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-25",
+    "country": "in",
+    "rule_ids": [
+      "IN-RBI-2023-PRIVILEGED-ACCESS"
+    ],
+    "url": "https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111",
+    "old_hash": "fa6beefd0b02f395f9aa4e379ab0db0cedb172430d58ad8afcb2f7f95c05421d",
+    "new_hash": "334e82afde55b403ae9373a9582f3781ecfa7cc33d29398241a1a2716408d166",
+    "changed_lines": [
+      "-: 8.40% - 10.00%",
+      "+: 8.40% - 10.20%",
+      "-: 7.85% - 8.20%",
+      "+: 7.95% - 8.20%",
+      "-: 6.00% - 6.80%",
+      "+: 6.00% - 7.15%",
+      "-Publications Monthly",
+      "-Master Directions",
+      "-Opportunities Results",
+      "+Press Releases",
+      "+Publications Weekly",
+      "-Tenders",
+      "-Press Releases",
+      "+Data Releases",
+      "-Website last updated date: Dec 24, 2026",
+      "+Website last updated date: Dec 25, 2026"
+    ]
+  }
+]
