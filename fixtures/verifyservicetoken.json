@@ -1,0 +1,184 @@
+{
+  "unit": "verifyservicetoken",
+  "source": "src/governor/service_auth_api.py:verify_service_token",
+  "cases": [
+    {
+      "name": "valid_read_scope",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAzMDAsInNjb3BlcyI6WyJkb2NzOnJlYWQiXSwic3ViIjoic3ZjLXJlYWRlciJ9.OqDZFOBfoUXsnyzbEDYO3I1KyXRuhN634PLia1XXedg",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        true,
+        "svc-reader",
+        []
+      ]
+    },
+    {
+      "name": "valid_no_required_scope",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAwNjAsInNjb3BlcyI6W10sInN1YiI6InN2Yy1vcGVuIn0.Kh5MsDoypY3fc09JyAMRkxyicaMt3XMO_dZXjsU-YNk",
+        "fixture-signing-secret",
+        1700000000,
+        null
+      ],
+      "expected": [
+        true,
+        "svc-open",
+        []
+      ]
+    },
+    {
+      "name": "missing_required_scope",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAzMDAsInNjb3BlcyI6WyJkb2NzOnJlYWQiXSwic3ViIjoic3ZjLXJlYWRlciJ9.OqDZFOBfoUXsnyzbEDYO3I1KyXRuhN634PLia1XXedg",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:write"
+      ],
+      "expected": [
+        false,
+        "svc-reader",
+        [
+          "MISSING_SCOPE:docs:write"
+        ]
+      ]
+    },
+    {
+      "name": "expired_token",
+      "args": [
+        "eyJleHAiOjE2OTk5OTk5OTAsInNjb3BlcyI6WyJkb2NzOnJlYWQiXSwic3ViIjoic3ZjLW9sZCJ9.C103OBMTDRPPs496ePPT1BdfHzxnqQxns2qsfOqPHcg",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        false,
+        "svc-old",
+        [
+          "TOKEN_EXPIRED"
+        ]
+      ]
+    },
+    {
+      "name": "invalid_signature",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAzMDAsInNjb3BlcyI6WyJkb2NzOndyaXRlIl0sInN1YiI6InN2Yy1ldmlsIn0.AEh7YXDOajbAdVkpFCglbF6gTPI9_lKrzFqQgxddIJM",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:write"
+      ],
+      "expected": [
+        false,
+        null,
+        [
+          "INVALID_SIGNATURE"
+        ]
+      ]
+    },
+    {
+      "name": "malformed_token_no_dot",
+      "args": [
+        "not-a-token",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        false,
+        null,
+        [
+          "MALFORMED_TOKEN"
+        ]
+      ]
+    },
+    {
+      "name": "empty_token",
+      "args": [
+        "   ",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        false,
+        null,
+        [
+          "MISSING_TOKEN"
+        ]
+      ]
+    },
+    {
+      "name": "zero_boundary_exp_equals_now",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAwMDAsInNjb3BlcyI6WyJkb2NzOnJlYWQiXSwic3ViIjoic3ZjLWVkZ2UifQ.R97ho1-yDT1jbyFAzSMObjfOQWd6X4R92Tlc0RYPc2U",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        false,
+        "svc-edge",
+        [
+          "TOKEN_EXPIRED"
+        ]
+      ]
+    },
+    {
+      "name": "limit_exp_one_second_ahead",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAwMDEsInNjb3BlcyI6WyJkb2NzOnJlYWQiXSwic3ViIjoic3ZjLXBsdXMtb25lIn0.IzKjBC5pV1MutLbtFiPlE25mrJg1g2XOgeVFJSXVOlY",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        true,
+        "svc-plus-one",
+        []
+      ]
+    },
+    {
+      "name": "negative_invalid_exp_bool",
+      "args": [
+        "eyJleHAiOnRydWUsInNjb3BlcyI6WyJkb2NzOnJlYWQiXSwic3ViIjoic3ZjLWJvb2wtZXhwIn0.C1mmAMHDgEF_Sin5usQIkAAG1EFzZkbsR8LxtqwTzus",
+        "fixture-signing-secret",
+        1700000000,
+        "docs:read"
+      ],
+      "expected": [
+        false,
+        "svc-bool-exp",
+        [
+          "INVALID_EXP"
+        ]
+      ]
+    },
+    {
+      "name": "unicode_subject_and_scope",
+      "args": [
+        "eyJleHAiOjE3MDAwMDAxMjAsInNjb3BlcyI6WyJcdThiZmI6XHU2NTg3XHU2ODYzIl0sInN1YiI6InN2Yy1jYWZcdTAwZTktXHU2NzcxXHU0ZWFjIn0._UI3lRxz9qwwz97H-Ys49nSwLNXRR2rRDHoqwOT7UQc",
+        "fixture-signing-secret",
+        1700000000,
+        "读:文档"
+      ],
+      "expected": [
+        true,
+        "svc-café-東京",
+        []
+      ]
+    },
+    {
+      "name": "invalid_empty_secret",
+      "args": [
+        "a.b",
+        "   ",
+        1700000000,
+        "docs:read"
+      ],
+      "error": "ServiceAuthError"
+    }
+  ]
+}

@@ -358,3 +358,13 @@ PYTHONPATH=src python3 -m governor.verify_repair --eval && python3 -m pytest -v 
 ```
 
 Measured before/after: broken mechanical fixture **`30` (FAIL) -> `100` (PASS)** in `1` round; risky human-only fixture stays at **`70` (FAIL)** with `["no_wildcard_resource", "break_glass_justification"]` untouched for human review (`6/6` pytest tests passing). Limits: scores manifest dictionaries locally rather than applying live GCP IAM policy changes.
+
+## Native core (Go)
+
+`go/verifyservicetoken` is the Go version of `verify_service_token` in `src/governor/service_auth_api.py`. It verifies HMAC-SHA256 bearer token signatures, expiration boundaries, and required scopes using a deny-by-default model.
+
+Why native: It runs without a Python runtime using only Go's standard library, uses constant-time signature checks, and rejects invalid secret configs explicitly.
+
+Run its tests: `cd go && go test -race ./...`
+
+Parity: the Go code and the original give the same answer on all 12 cases of `fixtures/verifyservicetoken.json`, which `scripts/native_fixtures.py` writes by running the original.
