@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "pass_threshold": 85,
+  "max_rounds": 3,
+  "checks": [
+    {
+      "id": "has_schema_version",
+      "description": "Manifest declares schema_version '1.0'",
+      "weight": 15,
+      "mechanical": true,
+      "default_value": "1.0"
+    },
+    {
+      "id": "normalized_environment",
+      "description": "Environment is trimmed lowercase in dev/staging/prod",
+      "weight": 15,
+      "mechanical": true,
+      "allowed": ["dev", "staging", "prod"]
+    },
+    {
+      "id": "audit_retention_bounds",
+      "description": "Audit log retention_days is an integer within [30, 3650]",
+      "weight": 20,
+      "mechanical": true,
+      "min": 30,
+      "max": 3650
+    },
+    {
+      "id": "mfa_enforced_flag",
+      "description": "Manifest explicitly declares boolean mfa_enforced=true",
+      "weight": 20,
+      "mechanical": true,
+      "default_value": true
+    },
+    {
+      "id": "no_wildcard_resource",
+      "description": "Resource path must not contain wildcard '*'",
+      "weight": 15,
+      "mechanical": false
+    },
+    {
+      "id": "break_glass_justification",
+      "description": "Privileged prod role (roles/owner or roles/editor) requires human justification",
+      "weight": 15,
+      "mechanical": false
+    }
+  ]
+}

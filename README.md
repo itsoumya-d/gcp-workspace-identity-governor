@@ -339,3 +339,22 @@ Measured on the 8-case bad-pipeline suite (`run_ml_cicd_benchmark`): naive alway
 
 The public `JurisdictionGovernor(country=...).audit_logging_policy(...)` API integrates with [`surface-karya`](https://github.com/itsoumya-d/surface-karya) via `integrations/gcp-workspace-identity-governor/adapter.py`, gating agent-generated UI envelopes on both UI rubric verification and jurisdictional logging/breach-reporting compliance (`2 / 4 -> 4 / 4` decisions matched).
 Run end to end from `surface-karya`: `python3 integrations/gcp-workspace-identity-governor/run_example.py --governor-dir ../gcp-workspace-identity-governor`
+
+## Verify-and-Repair Loop (`governor.verify_repair`)
+
+Scores identity governance manifests (`0..100`) against `src/governor/rubric.json` (`pass_threshold: 85`, `max_rounds: 3`), mechanically repairs safe defects with one JSONL ledger entry per round, and escalates non-mechanical IAM faults for human review without guessing.
+
+| Check | Weight | Kind | Rule |
+|---|---:|---|---|
+| `has_schema_version` | 15 | Mechanical | Declares `schema_version: "1.0"` |
+| `normalized_environment` | 15 | Mechanical | Trimmed lowercase in `dev`/`staging`/`prod` |
+| `audit_retention_bounds` | 20 | Mechanical | Integer `retention_days` within `[30, 3650]` |
+| `mfa_enforced_flag` | 20 | Mechanical | Explicit boolean `mfa_enforced: true` |
+| `no_wildcard_resource` | 15 | Human | Wildcard `*` resource path escalated, never guessed |
+| `break_glass_justification` | 15 | Human | `roles/owner` or `roles/editor` in `prod` requires justification |
+
+```bash
+PYTHONPATH=src python3 -m governor.verify_repair --eval && python3 -m pytest -v tests/test_verify_repair.py
+```
+
+Measured before/after: broken mechanical fixture **`30` (FAIL) -> `100` (PASS)** in `1` round; risky human-only fixture stays at **`70` (FAIL)** with `["no_wildcard_resource", "break_glass_justification"]` untouched for human review (`6/6` pytest tests passing). Limits: scores manifest dictionaries locally rather than applying live GCP IAM policy changes.
