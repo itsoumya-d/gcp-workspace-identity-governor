@@ -368,3 +368,17 @@ Why native: It runs without a Python runtime using only Go's standard library, u
 Run its tests: `cd go && go test -race ./...`
 
 Parity: the Go code and the original give the same answer on all 12 cases of `fixtures/verifyservicetoken.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Hybrid IDP Onboarding & Threat-Detection Readiness Gate (`governor.idp_onboarding_gate`)
+
+After this, security implementation engineers can validate hybrid IDP customer onboarding readiness (SSO/MFA enforcement, stale privileged accounts, `credential_theft` / `privilege_escalation` / `lateral_movement` telemetry coverage, escalation SLA, runbook docs, and secret hygiene with automatic redaction) with one command:
+
+```bash
+PYTHONPATH=src python3 -m governor.idp_onboarding_gate --eval
+PYTHONPATH=src python3 -m pytest -v tests/test_idp_onboarding_gate.py
+```
+
+Measured on the fixed 10-case suite (`8` refusals, `2` grants): allow-all baseline refuses **`0 / 8`** -> `evaluate_idp_onboarding` refuses **`8 / 8`** and approves **`2 / 2`** (`6 / 6` pytest tests passing; exit `0` approve, `1` block, `2` invalid/error).
+
+### Limits
+- Validates tenant onboarding JSON manifests and injected `telemetry_loader` callbacks locally without connecting to live Active Directory, Entra ID, or SaaS IDP APIs.
