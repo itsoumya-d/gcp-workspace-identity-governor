@@ -1,6 +1,27 @@
 # GCP & Workspace Identity Governor
 
-Automated identity lifecycle, organizational unit (OU) governance, least-privilege GCP IAM reconciliation, and Kubernetes Workload Identity security engine in Python.
+[![CI](https://github.com/itsoumya-d/gcp-workspace-identity-governor/actions/workflows/ci.yml/badge.svg)](https://github.com/itsoumya-d/gcp-workspace-identity-governor/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11-blue)
+![Go](https://img.shields.io/badge/go-1.22.3-00ADD8)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+**What it does:** Automated identity lifecycle, least-privilege GCP IAM reconciliation, Kubernetes Workload Identity RBAC validation, country compliance packs (`global`, `in`, `nz`, `sg`, `nl`, `gb`), and a Go native token verifier (`go/verifyservicetoken`).
+
+**Numbers it moves (verified locally & CI run [`52650046966`](https://github.com/itsoumya-d/gcp-workspace-identity-governor/actions/runs/52650046966)):**
+- **Test suites:** **`124 passed`** in `1.47s` (`python3 -m pytest -q`) + **`8 passed`** in Go with `-race` (`go/verifyservicetoken`, parity included)
+- **NL & GB compliance packs:** **`0/5` -> `5/5`** targeted tests and **`12/12`** eval cases (`6` refusals, `6` grants) each
+- **IdP onboarding gate:** allow-all baseline **`0/8` -> `8/8`** refusals and **`2/2`** approvals (`10`-case suite)
+- **Coding-task attestation grader:** always-pass baseline **`0/8` -> `8/8`** rejections and **`4/4`** passes (`12`-case suite)
+
+**How to run it:**
+
+```bash
+pip install pytest
+python3 -m pytest -v
+(cd go && go test -race ./...)
+```
+
+---
 
 ## Core Capabilities
 
