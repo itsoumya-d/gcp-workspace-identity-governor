@@ -382,3 +382,18 @@ Measured on the fixed 10-case suite (`8` refusals, `2` grants): allow-all baseli
 
 ### Limits
 - Validates tenant onboarding JSON manifests and injected `telemetry_loader` callbacks locally without connecting to live Active Directory, Entra ID, or SaaS IDP APIs.
+
+## Coding-Task Contract & Identity Attestation Grader (`governor.task_eval_grader`)
+
+After this, benchmark authors can grade candidate agent submissions against a fixed task contract (identity verification, SHA-256 signed contract digest, required checks, forbidden actions, duration budget, and eval pass-ratio threshold) with one command:
+
+```bash
+PYTHONPATH=src python3 -m governor.task_eval_grader --eval
+python3 -m pytest -v tests/test_task_eval_grader.py
+```
+
+Measured on the fixed 12-case suite (`8` adversarial rejections, `4` valid passes): always-pass baseline rejects **`0 / 8`** -> `grade_submission` rejects **`8 / 8`** and passes **`4 / 4`** (`6 / 6` pytest tests passing; exit `0` pass, `1` reject, `2` invalid/error).
+
+### Limits
+- Evaluates declarative JSON contracts, submission payloads, and optional injected `artifact_loader` callbacks locally without executing untrusted candidate code in containers or dialing external identity/signing services.
+
