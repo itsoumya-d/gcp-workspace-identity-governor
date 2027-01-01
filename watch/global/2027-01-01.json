@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2027-01-01",
+    "country": "global",
+    "rule_ids": [
+      "GLOBAL-K8S-03"
+    ],
+    "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "old_hash": "c183887f326037dc3bb2465e106292fabed0c13516143909f19fc8b6b93f8d51",
+    "new_hash": "a40bf13be95584325a979f65e92495e4c948473ad27bf246233b2315bd512f6f",
+    "changed_lines": [
+      "-\u00a9 2026 The Kubernetes Authors | Documentation Distributed under",
+      "+\u00a9 2027 The Kubernetes Authors | Documentation Distributed under",
+      "-\u00a9 2026 Copyright \u00a9 Kubernetes a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see",
+      "+\u00a9 2027 Copyright \u00a9 Kubernetes a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see"
+    ]
+  }
+]
