@@ -1,0 +1,21 @@
+[
+  {
+    "date": "2027-01-02",
+    "country": "in",
+    "rule_ids": [
+      "IN-RBI-2023-PRIVILEGED-ACCESS"
+    ],
+    "url": "https://m.rbi.org.in/Scripts/BS_ViewMasCirculardetails.aspx?id=12111",
+    "old_hash": "9713565602286ceb53878aaab3e733b02845025735b7058ae0bea7d6d7231d1d",
+    "new_hash": "0e0f1cc8fc45e4633ad29aaa63a54c3e3df1cf3d1ffb3246692c2f1a94724828",
+    "changed_lines": [
+      "-Opportunities Vacancies",
+      "-Publications Weekly",
+      "-Speeches & Media Interactions",
+      "-Press Releases",
+      "-Tenders",
+      "-Website last updated date: Jan 01, 2027",
+      "+Website last updated date: Jan 02, 2027"
+    ]
+  }
+]
